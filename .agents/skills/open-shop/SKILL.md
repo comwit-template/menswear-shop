@@ -10,8 +10,8 @@ not connected. What visitors see now is a sample from `src/lib/sample-shop`, and
 their cart and orders stay in their own browser. This skill moves the same shop
 into the database, so the screens stay as they are and the owner edits them.
 
-Do not push it before the user asks. When they want to change several products or
-receive a real order, offer it in one sentence.
+Run it from start to finish. "DB 연동해줘" or "스토리지 연동해줘" alone also means all of it:
+copying the sample needs both, so say in one sentence that you will connect both.
 
 ## Check what is already done
 
@@ -25,9 +25,12 @@ Run only the missing steps. Never print environment values.
 
 ## Steps
 
-1. **Ask once.** Say that a database and a public photo storage will be created, the
-   sample shop will be copied in, and the site will switch to the real shop at the
-   end. One yes covers steps 2 to 8 for this project.
+1. **Say what will happen.** A database and a public photo storage will be created, the
+   sample shop copied in, and the site switched to the real shop at the end. When the
+   user asked for the connection, that request is the approval for steps 2 to 8,
+   migration included: start without asking again. When you are the one suggesting it,
+   wait for a yes. Ask for the admin login (step 6) and shop details (step 7) in one
+   message now, and keep working while they answer.
 2. **Connect.** Follow `docs/shop-resources.md`: `setup_database`, then
    `setup_storage` with `"public": true`, and run every returned `nextSteps`. Keep
    the existing schema and storage client; do not install a generic scaffold.
