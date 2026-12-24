@@ -27,7 +27,7 @@
   }
 }
 
-/* ── 로우키 ──────────────────────────────────────────────────────
+/* ── 가게 테마 ──────────────────────────────────────────────────────
    흰 바탕과 검은 활자만 쓰고 색은 옷 사진에서 나온다. 붉은색은 찜에만 쓴다.
    휴대폰 화면은 앱 셸과 같은 768px 에서 바뀐다. */
 :root {
@@ -859,10 +859,20 @@ html:has(.lk-shop) {
 /* 머리글 */
 .lk-shop [data-slot="bottom-nav"] {
   color: #151515;
+  /* 아래로 지나가는 글자가 탭 글자와 겹쳐 읽히지 않게 유리를 진하게 한다. */
+  --glass-opacity: 0.94;
+  --glass-blur: 16px;
 }
 .shop-header nav a {
   display: flex;
   align-items: center;
+}
+/* 뒤로 가기 막대. 내려도 본문이 비치지 않게 바탕을 채운다. */
+.lk-shop [data-slot="app-bar"] {
+  background: #fff;
+}
+.lk-shop [data-slot="app-bar"] > .glass-fade {
+  display: none;
 }
 .lk-shop [data-slot="app-bar"] .lk-tools {
   gap: 6px;

@@ -90,7 +90,13 @@ export const Default: Story = {
 
 export const FullPage: Story = {
   name: "상세페이지를 모두 채운 상품",
-  args: { productId: "tuck-slacks" },
+  args: {
+    // 기장이 셋인 상품이 있으면 키별 비교까지 보인다.
+    productId: (
+      filledShop.products.find((item) => item.detail.heights) ??
+      filledShop.products[0]
+    ).id,
+  },
   parameters: { apiMock: { data: filledShop } },
 };
 

@@ -619,7 +619,7 @@ export const banners = [
     alt: "갈색 가죽 블루종을 입고 벽에 기댄 남자",
     eyebrow: "26 FW COLLECTION",
     title: "Shorter, Better.",
-    text: "160–170cm를 위한 기장, 로우키의 겨울 컬렉션",
+    text: "160–170cm를 위한 기장, 이번 겨울 컬렉션",
     action: "컬렉션 보기",
     href: "/looks",
   },

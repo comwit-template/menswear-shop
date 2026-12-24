@@ -4,6 +4,7 @@ import {
   type CategoryView,
   type ProductView,
 } from "@/lib/commerce";
+import { brandName } from "@/lib/shop-info";
 import type { StorefrontView } from "@/lib/storefront";
 import type { CatalogAPI } from "@/services/app/api/catalog";
 import type { StorefrontAPI } from "@/services/app/api/storefront";
@@ -109,7 +110,7 @@ const wide = (file: string) =>
     : photo(file, 1400, 1120);
 
 const home: StorefrontView = {
-  name: "LOWKEY",
+  name: brandName,
   categories,
   banners: banners.map(({ file, ...banner }) => ({
     ...banner,

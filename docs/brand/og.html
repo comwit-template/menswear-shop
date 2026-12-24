@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 로고, 한 줄, 사진, 색을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: Pretendard;
+    src: url("../../src/app/fonts/PretendardVariable.woff2");
+    font-weight: 45 920;
+  }
+  body {
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    background: url("../../public/lowkey/campaign-1.webp") 60% 0 / auto 100%;
+    color: #fff;
+    font-family: Pretendard, sans-serif;
+  }
+  body > * {
+    position: absolute;
+    left: 83px;
+    margin: 0;
+  }
+  small {
+    top: 217px;
+    font-size: 15px;
+    letter-spacing: 0.18em;
+  }
+  img {
+    top: 256px;
+    width: 474px;
+    filter: brightness(0) invert(1);
+  }
+  p {
+    top: 371px;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+</style>
+<small>SHORTER, BETTER.</small>
+<img src="../../public/lowkey/wordmark.svg" alt="" />
+<p>160–170cm를 위한 남성 데일리웨어</p>

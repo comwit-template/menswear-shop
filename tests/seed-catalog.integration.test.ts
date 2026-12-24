@@ -14,9 +14,9 @@ import type { StorefrontView } from "@/lib/storefront";
 
 const context = vi.hoisted(() => ({ db: null as Database | null }));
 vi.mock("@/server/db", () => ({ getDb: async () => context.db! }));
-vi.mock("@/server/config", () => ({
+vi.mock("@/server/config", async () => ({
   config: {
-    SHOP_NAME: "LOWKEY",
+    SHOP_NAME: (await import("@/lib/shop-info")).brandName,
     COMWIT_STORAGE_PUBLIC_BASE_URL: "https://assets.invalid",
   },
 }));
@@ -125,7 +125,10 @@ async function publicProducts() {
 
 it("moves every product, detail page, option, stock, banner and look into the database", async () => {
   const photos = await uploaded();
-  expect(await seedCatalog(photos)).toEqual({ added: 20, homeKept: false });
+  expect(await seedCatalog(photos)).toEqual({
+    added: sampleData.products.length,
+    homeKept: false,
+  });
   expect((await publicProducts()).map(shown)).toEqual(
     sampleData.products.map(shown),
   );
@@ -135,10 +138,9 @@ it("moves every product, detail page, option, stock, banner and look into the da
 it("keeps the owner's edits, stock and home when it runs again", async () => {
   const photos = await uploaded();
   await seedCatalog(photos);
-  const denim = () =>
-    catalogRepository
-      .findAll({ search: "wide-denim", status: "" }, { page: 1, limit: 1 })
-      .then((page) => presentProduct(page.items[0]));
+  const { slug } = sampleData.products[0];
+  const denim = async () =>
+    (await publicProducts()).find((product) => product.slug === slug)!;
   const before = await denim();
   await catalogRepository.save(
     {

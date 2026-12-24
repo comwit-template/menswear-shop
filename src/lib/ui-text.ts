@@ -1,3 +1,5 @@
+import { shopInfo } from "@/lib/shop-info";
+
 /**
  * Default component text for screens and screen readers, plus the date/time display locale.
  * Set the app's language in this file; installed source belongs to your app, so edit the strings directly.
@@ -230,7 +232,7 @@ export const storefrontText = {
   newArrivals: "새 상품",
 } as const;
 
-/** 로우키 화면 문구. 상품, 배너, 코디 이름은 관리자에서 저장한 내용을 쓴다. */
+/** 화면 문구. 상품, 배너, 코디 이름은 관리자에서 저장한 내용을 쓴다. */
 export const shopText = {
   nav: [
     ["홈", "/"],
@@ -242,7 +244,7 @@ export const shopText = {
   ],
   edits: { pick: "이번 주 추천", new: "신상품", length: "기장별 팬츠" },
   keywords: ["데님", "니트", "레더", "슬랙스"],
-  home: "로우키 홈",
+  home: `${shopInfo.name} 홈`,
   height: "내 키 설정",
   viewAll: "전체보기",
   all: "전체",
