@@ -15,7 +15,13 @@ const STATIC_SHELL_CACHE_SECONDS = 365 * 24 * 60 * 60;
 // Pages for signing in, paying, a signed-in account or managing the site are
 // never framed by another origin, the console included. Add the path here when
 // such a page gets a different address.
-const SELF_ONLY_FRAME_PATHS = [ADMIN_BASE_PATH, "/login", "/signup", "/checkout", "/account"];
+const SELF_ONLY_FRAME_PATHS = [
+  ADMIN_BASE_PATH,
+  "/login",
+  "/signup",
+  "/checkout",
+  "/account",
+];
 const frameProtectionHeaders = frameHeaderRules({
   development: process.env.NODE_ENV === "development",
   selfOnlyPaths: SELF_ONLY_FRAME_PATHS,
@@ -28,6 +34,7 @@ const nextConfig: NextConfig = {
   // brrrd runtime loads it from the packaged node_modules tree.
   serverExternalPackages: ["@libsql/isomorphic-ws"],
   reactStrictMode: false,
+  devIndicators: false,
   // `pnpm run build` type checks first in its own process (scripts/typecheck.mjs) and
   // stops on errors; Next's check inside `next build` would share the build's heap.
   typescript: { ignoreBuildErrors: true },
@@ -44,10 +51,7 @@ const nextConfig: NextConfig = {
   // 프리뷰가 localhost가 아닌 다른 호스트(관리형 환경 도메인)로 열릴 때, dev 서버가
   // HMR·스크립트 등 dev 리소스 요청을 cross-origin으로 차단하는 문제를 방지한다.
   // '**'는 중첩 서브도메인(a.b.mvpstar.net 등)까지 매칭한다.
-  allowedDevOrigins: [
-    "**.comwit.io",
-    "**.mvpstar.ai",
-  ],
+  allowedDevOrigins: ["**.comwit.io", "**.mvpstar.ai"],
   experimental: {
     // 서비스 레이아웃의 클라이언트 셸이 세션을 `.suspend()`로 받으므로 암묵 instant 검증이
     // 하위 페이지마다 "Could not validate instant" 경고를 낸다. `instant`를 명시한 세그먼트만 검증한다.

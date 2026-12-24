@@ -1,106 +1,143 @@
 "use client";
 import Link from "next/link";
-import { useCart } from "@/services/app/state/cart";
-import { useUser } from "@/services/app/state/user";
-import { AppScreen } from "@/lib/components/ui/app-screen";
+import { useSyncExternalStore } from "react";
+import { Minus, Plus, X } from "lucide-react";
+import { formatMoney } from "@/lib/commerce";
+import { sampleShop } from "@/lib/shop-mode";
 import { Button } from "@/lib/components/ui/button";
-import { Input } from "@/lib/components/ui/input";
-import { Alert } from "@/lib/components/ui/alert";
+import { shopText as t } from "@/lib/ui-text";
+import { useBag } from "@/services/app/state/shop";
+import { CartSummary } from "./summary";
+
+const subscribe = () => () => {};
+
 export default function Cart() {
-  const me = useUser((s) => s.me.data);
+  // 로그인 전 장바구니는 이 브라우저에 있어서 서버가 그린 첫 화면에는 없다.
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
   return (
-    <AppScreen bar="tab" title="장바구니">
-      <main className="shop-section">
-        <h1 className="shop-page-title">장바구니</h1>
-        {me ? (
-          <CartItems userId={me.id} />
-        ) : (
-          <Button asChild>
-            <Link href="/login">로그인하고 장바구니 보기</Link>
-          </Button>
-        )}
-      </main>
-    </AppScreen>
+    <main className="lk-panel">
+      {ready ? <CartItems /> : <h1>{t.cart}</h1>}
+    </main>
   );
 }
-function CartItems({ userId }: { userId: string }) {
-  const state = useCart((s) => ({
-    cart: s.cart.load(userId),
-    error: s.error,
-    busy: s.isSaving,
-    actions: s.actions,
-  }));
-  const cart = state.cart.data;
-  if (state.cart.isError)
-    return (
-      <Alert tone="destructive">
-        장바구니를 불러오지 못했습니다.
-        <Button onClick={() => void state.actions.refresh()}>다시 시도</Button>
-      </Alert>
-    );
-  if (!cart) return <p role="status">장바구니를 불러오는 중…</p>;
+
+function CartItems() {
+  const bag = useBag();
+  const { items, member, busy, change } = bag;
+  const blocked = busy || items.some((line) => !line.purchasable);
+  const next = member || sampleShop ? "/checkout" : "/login";
   return (
     <>
-      {state.error && <Alert tone="destructive">{state.error}</Alert>}
-      {cart.items.length === 0 ? (
-        <div className="shop-empty">
-          <p>장바구니가 비어 있어요.</p>
-          <Button asChild>
-            <Link href="/products">상품 둘러보기</Link>
-          </Button>
+      <h1>
+        {t.cart} {items.length > 0 && <small>{items.length}</small>}
+      </h1>
+      {bag.error && <p role="alert">{bag.error}</p>}
+      {member && bag.guest.length > 0 && <GuestLines bag={bag} />}
+      {!items.length ? (
+        <div className="lk-empty">
+          <p>{busy ? "불러오는 중…" : t.empty}</p>
+          <Link className="lk-primary" href="/products">
+            {t.shop}
+          </Link>
         </div>
       ) : (
         <>
-          <ul className="shop-cart-list">
-            {cart.items.map((item) => (
-              <li key={item.skuId}>
-                <div>
-                  <h2>{item.name}</h2>
-                  <p>{item.optionLabel}</p>
-                  <strong>{item.priceLabel}</strong>
-                  {!item.purchasable && (
-                    <p className="text-destructive">품절 또는 구매 불가</p>
+          <ul>
+            {items.map((line) => (
+              <li key={line.skuId} className="lk-row lk-line">
+                <Link href={"/products/" + line.productId}>
+                  {line.image && (
+                    <img
+                      src={line.image.thumb ?? line.image.url}
+                      width={line.image.width}
+                      height={line.image.height}
+                      alt={line.name}
+                    />
                   )}
+                </Link>
+                <div>
+                  <b>{line.name}</b>
+                  <small>{line.optionLabel}</small>
+                  <div>
+                    <div className="lk-step">
+                      <Button
+                        variant="plain"
+                        size="none"
+                        aria-label="수량 줄이기"
+                        disabled={busy || line.quantity <= 1}
+                        onClick={() => void change(line, line.quantity - 1)}
+                      >
+                        <Minus />
+                      </Button>
+                      {line.quantity}
+                      <Button
+                        variant="plain"
+                        size="none"
+                        aria-label="수량 늘리기"
+                        disabled={
+                          busy || line.quantity >= Math.min(line.available, 99)
+                        }
+                        onClick={() => void change(line, line.quantity + 1)}
+                      >
+                        <Plus />
+                      </Button>
+                    </div>
+                    <strong>
+                      {formatMoney(line.unitPrice * line.quantity)}
+                    </strong>
+                  </div>
+                  {!line.purchasable && <p>재고를 확인해 주세요.</p>}
                 </div>
-                <Input
-                  aria-label={`${item.name} 수량`}
-                  type="number"
-                  min={1}
-                  max={Math.min(99, item.available)}
-                  value={item.quantity}
-                  disabled={state.busy}
-                  onChange={(event) => {
-                    const quantity = Number(event.target.value);
-                    if (
-                      Number.isInteger(quantity) &&
-                      quantity >= 1 &&
-                      quantity <= Math.min(99, item.available)
-                    )
-                      void state.actions.setQuantity(item.skuId, quantity);
-                  }}
-                />
                 <Button
-                  variant="ghost"
-                  disabled={state.busy}
-                  onClick={() => void state.actions.setQuantity(item.skuId, 0)}
+                  variant="plain"
+                  size="none"
+                  className="lk-remove"
+                  aria-label={line.name + " 빼기"}
+                  disabled={busy}
+                  onClick={() => void change(line, 0)}
                 >
-                  삭제
+                  <X />
                 </Button>
               </li>
             ))}
           </ul>
-          <div className="shop-cart-total">
-            <strong>총 {cart.totalLabel}</strong>
-            {state.busy || cart.items.some((item) => !item.purchasable) ? (
-              <Button disabled>주문하기</Button>
-            ) : (
-              <Button asChild>
-                <Link href="/checkout">주문하기</Link>
-              </Button>
-            )}
-          </div>
+          <CartSummary {...bag} />
+          {blocked ? (
+            <Button className="lk-primary" variant="plain" size="none" disabled>
+              주문하기
+            </Button>
+          ) : (
+            <Link className="lk-primary" href={next}>
+              {next === "/login" ? "로그인하고 주문하기" : "주문하기"}
+            </Link>
+          )}
         </>
       )}
     </>
+  );
+}
+
+/** 로그인하기 전에 담아 둔 상품을 회원 장바구니로 옮긴다. */
+function GuestLines({ bag }: { bag: ReturnType<typeof useBag> }) {
+  return (
+    <div className="lk-row">
+      <p>로그인 전에 담은 상품 {bag.guest.length}개</p>
+      <Button
+        disabled={bag.busy}
+        onClick={async () => {
+          for (const line of bag.guest) {
+            const saved = bag.items.find((item) => item.skuId === line.skuId);
+            const quantity = (saved?.quantity ?? 0) + line.quantity;
+            if (await bag.change(line, quantity)) bag.discardGuest(line.skuId);
+          }
+        }}
+      >
+        함께 담기
+      </Button>
+    </div>
   );
 }

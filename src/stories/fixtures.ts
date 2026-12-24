@@ -1,4 +1,5 @@
 import {
+  emptyProductDetail,
   formatMoney,
   formatPriceRange,
   formatOptions,
@@ -14,6 +15,7 @@ import type {
   CustomerView,
   SettingsView,
 } from "@/lib/commerce";
+import { sampleData } from "@/lib/sample-shop";
 import type { ListQuery } from "@/services/admin/_components/commerce";
 export const product: ProductView = {
   id: "0195aa00-1111-7111-8111-111111111111",
@@ -24,6 +26,7 @@ export const product: ProductView = {
   status: "active",
   statusLabel: "판매 중",
   images: [],
+  detail: emptyProductDetail(),
   createdLabel: kstCompactDateTime(new Date("2026-10-14T09:00:00+09:00")),
   priceLabel: formatPriceRange([29000]),
   skus: [
@@ -178,3 +181,21 @@ export function listQuery<T>(
     error: state === "error" ? "데이터를 불러오지 못했습니다." : null,
   };
 }
+
+/** 견본 상품과 진열을 관리자가 모두 등록한 상태로 옮긴 apiMock 데이터. */
+export const filledShop = {
+  products: sampleData.products,
+  categories: sampleData.categories,
+  storefront: {
+    banners: sampleData.home.banners,
+    collections: sampleData.home.collections.map(({ title, products }) => ({
+      title,
+      productIds: products.map((item) => item.id),
+    })),
+    looks: sampleData.home.looks.map(({ title, image, products }) => ({
+      title,
+      image,
+      productIds: products.map((item) => item.id),
+    })),
+  },
+};

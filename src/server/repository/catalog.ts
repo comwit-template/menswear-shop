@@ -23,6 +23,7 @@ import {
   skus,
 } from "@/server/db/schema";
 import {
+  detailImages,
   optionKey,
   type CategoryInput,
   type ListFilter,
@@ -146,7 +147,7 @@ export async function save(input: ProductInput, actorId: string) {
         );
       ensure(category, "유효한 카테고리를 선택해주세요.");
     }
-    for (const image of input.images) {
+    for (const image of [...input.images, ...detailImages(input.detail)]) {
       const base = config.COMWIT_STORAGE_PUBLIC_BASE_URL?.replace(/\/$/, "");
       ensure(
         base && image.url.startsWith(`${base}/products/`),
@@ -175,6 +176,7 @@ export async function save(input: ProductInput, actorId: string) {
       categoryId: input.categoryId,
       status: input.status,
       images: JSON.stringify(input.images),
+      detail: JSON.stringify(input.detail),
       ...updated(),
     };
     const [duplicate] = await tx
@@ -283,7 +285,7 @@ export async function findCategories() {
     .select()
     .from(categories)
     .where(isNull(categories.deletedAt))
-    .orderBy(asc(categories.name));
+    .orderBy(asc(categories.createdAt), asc(categories.id));
 }
 export async function saveCategory(input: CategoryInput, actorId: string) {
   const db = await getDb();

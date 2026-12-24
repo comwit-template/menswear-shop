@@ -5,7 +5,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <AppGroupLayout>
       <DesktopShopNavigation />
-      <AppScreen>{children}</AppScreen>
+      <AppScreen bar="back" fallback="/cart" title="주문서">
+        {children}
+      </AppScreen>
     </AppGroupLayout>
   );
 }

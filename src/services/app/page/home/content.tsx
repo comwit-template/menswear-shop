@@ -1,38 +1,69 @@
 "use client";
 import Link from "next/link";
-import { BannerRail } from "./banner-rail";
-import { useCatalog } from "@/services/app/state/catalog";
-import { ProductCard } from "@/services/app/_components/product-card";
 import type { ReactNode } from "react";
+import { ChevronRight } from "lucide-react";
+import { lengths } from "@/services/app/state/shop";
+import { useCatalog } from "@/services/app/state/catalog";
+import { ShopFooter } from "@/services/app/_components/shop-footer";
+import { Campaign } from "./campaign";
+import { CategoryNav } from "./category-nav";
+import { Collection, LeadCollection } from "./collection";
+
 export function HomeContent({ newArrivals }: { newArrivals: ReactNode }) {
   const home = useCatalog((s) => s.home.suspend()).data;
   if (!home) return null;
+  const [lead, ...rest] = home.collections;
+  // 코디북 배너는 첫 배너와 다른 사진을 쓴다.
+  const look =
+    home.looks.find(({ image }) => image.url === home.banners[1]?.image.url) ??
+    home.looks[0];
   return (
-    <main className="shop-home">
-      {home.banners.length > 0 && <BannerRail banners={home.banners} />}
-      {home.categories.length > 0 && (
-        <nav aria-label="상품 카테고리" className="shop-categories">
-          <Link href="/products">전체</Link>
-          {home.categories.map((category) => (
-            <Link key={category.id} href={`/products?category=${category.id}`}>
-              {category.name}
-            </Link>
-          ))}
-        </nav>
-      )}
-      {home.collections.map((collection, index) => (
-        <section key={collection.title + index} className="shop-section">
-          <h2>{collection.title}</h2>
-          <ul className="shop-product-grid">
-            {collection.products.map((product) => (
-              <li key={product.id}>
-                <ProductCard product={product} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-      {newArrivals}
+    <main>
+      <h1 className="sr-only">{home.name}</h1>
+      {home.banners.length > 0 && <Campaign banners={home.banners} />}
+      <div className="lk-wrap">
+        {home.categories.length > 0 && (
+          <CategoryNav categories={home.categories} />
+        )}
+        {lead ? (
+          <LeadCollection
+            collection={lead}
+            href="/products?edit=pick"
+            categories={home.categories}
+          />
+        ) : (
+          newArrivals
+        )}
+        {look && (
+          <Link href="/looks" className="lk-banner">
+            <img
+              src={look.image.url}
+              width={look.image.width}
+              height={look.image.height}
+              loading="lazy"
+              alt=""
+            />
+            <span>
+              THE LOOKBOOK
+              <small>
+                코디북 보러가기 <ChevronRight size={18} />
+              </small>
+            </span>
+          </Link>
+        )}
+        {rest.map((collection, index) => (
+          <Collection
+            key={collection.title + index}
+            collection={collection}
+            href={
+              collection.products.every((item) => lengths(item).length > 1)
+                ? "/products?edit=length"
+                : "/products"
+            }
+          />
+        ))}
+        <ShopFooter />
+      </div>
     </main>
   );
 }

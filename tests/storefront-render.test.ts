@@ -7,6 +7,7 @@ const state = vi.hoisted(() => ({
     name: "Shop",
     banners: [],
     collections: [],
+    looks: [],
     categories: [],
   } as StorefrontView,
 }));
@@ -27,6 +28,7 @@ it("puts administrator banners before the real shopping content and omits the ba
       },
     ],
     collections: [],
+    looks: [],
     categories: [
       { id: "category", name: "Registered category", slug: "category" },
     ],
@@ -47,9 +49,13 @@ it("puts administrator banners before the real shopping content and omits the ba
   );
   expect(html).toContain('alt="Registered banner"');
   expect(html).toContain('href="/products"');
+  // 문구가 없는 배너는 사진 전체가 링크다.
+  expect(html).not.toContain("lk-copy");
+  state.home.banners[0].title = "Winter";
+  expect(render()).toMatch(/lk-copy.*<h2>Winter<\/h2>/);
   state.home.banners = [];
   const empty = render();
-  expect(empty).not.toContain("shop-banners");
+  expect(empty).not.toContain("lk-campaign");
   expect(empty).not.toContain("<img");
   expect(empty).toContain('data-testid="products"');
 });

@@ -1,7 +1,8 @@
 import {
+  CameraIcon,
+  HeartIcon,
   HouseIcon,
-  SearchIcon,
-  ListIcon,
+  LayoutGridIcon,
   UserRoundIcon,
 } from "@comwit/ui/icons";
 import type { AppTab } from "@/lib/components/ui/tab-bar";
@@ -13,9 +14,10 @@ import type { AppTab } from "@/lib/components/ui/tab-bar";
  */
 export const APP_TABS: readonly AppTab[] = [
   { href: "/", label: "홈", icon: HouseIcon },
-  { href: "/products", label: "상품", icon: SearchIcon },
-  { href: "/cart", label: "장바구니", icon: ListIcon },
-  { href: "/account", label: "내 계정", icon: UserRoundIcon },
+  { href: "/products", label: "카테고리", icon: LayoutGridIcon },
+  { href: "/looks", label: "코디", icon: CameraIcon },
+  { href: "/saved", label: "찜", icon: HeartIcon },
+  { href: "/account", label: "마이", icon: UserRoundIcon },
 ];
 
 /** Tab hrefs in order, for custom rules: appTransitions(APP_TAB_PATHS, { transitions }). */

@@ -5,6 +5,8 @@ import { useRef, useState } from "react";
 import { useCart } from "@/services/app/state/cart";
 import { useUser } from "@/services/app/state/user";
 import { useCheckout, type WidgetSession } from "@/services/app/state/checkout";
+import { CartSummary } from "@/services/app/page/cart/summary";
+import { OrderLines } from "./order-lines";
 import { AddressSearch } from "@/lib/components/address-search";
 import { Button } from "@/lib/components/ui/button";
 import { TextField } from "@/lib/components/ui/text-field";
@@ -32,7 +34,7 @@ export function CheckoutSection() {
   const detailInput = useRef<HTMLInputElement>(null);
   if (!member)
     return (
-      <div className="mx-auto max-w-lg py-16">
+      <div className="lk-panel">
         <Link href="/login">로그인 후 주문하기</Link>
       </div>
     );
@@ -45,30 +47,19 @@ export function CheckoutSection() {
     );
   if (!items.length)
     return (
-      <div className="mx-auto max-w-xl space-y-5 px-5 py-12">
+      <div className="lk-panel">
         <Link href="/cart">장바구니로 돌아가기</Link>
       </div>
     );
   return (
-    <section className="mx-auto max-w-xl space-y-5 px-5 py-12">
-      <h1 className="text-display-sm">주문서</h1>
-      {items.map((line) => (
-        <div
-          key={line.skuId}
-          className="flex items-center justify-between gap-3 border-t border-border pt-4"
-        >
-          <span>
-            {line.name}
-            <small className="block text-muted-foreground">
-              {line.optionLabel} × {line.quantity}
-            </small>
-          </span>
-          <b>{formatMoney(line.unitPrice * line.quantity)}</b>
-        </div>
-      ))}
-      <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
-        배송비<b>{formatMoney(shipping)}</b>
-      </div>
+    <section className="lk-panel">
+      <h1>주문서</h1>
+      <OrderLines items={items} />
+      <CartSummary
+        subtotal={total - shipping}
+        shipping={shipping}
+        total={total}
+      />
       {widget.isLoading ? (
         <p>결제 설정을 확인하고 있습니다.</p>
       ) : !widget.data ? (
@@ -78,7 +69,7 @@ export function CheckoutSection() {
         </p>
       ) : (
         <>
-          <h2 className="text-title-md">배송지</h2>
+          <h2>배송지</h2>
           <form
             className="space-y-4"
             onChange={() => {
@@ -178,8 +169,9 @@ export function CheckoutSection() {
             />
             {error && <p role="alert">{error}</p>}
             <Button
-              className="w-full"
-              size="lg"
+              className="lk-primary"
+              variant="plain"
+              size="none"
               type="submit"
               disabled={
                 !widget.data.approvalReady ||

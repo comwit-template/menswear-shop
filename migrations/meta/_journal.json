@@ -29,6 +29,13 @@
       "when": 1797308363547,
       "tag": "0003_flaky_natasha_romanoff",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798078656773,
+      "tag": "0004_product_detail",
+      "breakpoints": true
     }
   ]
 }

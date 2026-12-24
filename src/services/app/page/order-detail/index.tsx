@@ -1,9 +1,15 @@
 "use client";
 import { useOrders } from "@/services/app/state/orders";
 import { Button } from "@/lib/components/ui/button";
+import { sampleShop } from "@/lib/shop-mode";
+import { SampleOrders } from "@/services/app/page/orders";
 import { Alert } from "@/lib/components/ui/alert";
 export { OrderDetailSkeleton } from "./skeleton";
 export default function OrderDetail({ orderId }: { orderId: string }) {
+  return sampleShop ? <SampleOrders /> : <MemberOrder orderId={orderId} />;
+}
+
+function MemberOrder({ orderId }: { orderId: string }) {
   const state = useOrders((s) => ({
     detail: s.detail.load(orderId),
     busy: s.isSaving,
@@ -20,42 +26,41 @@ export default function OrderDetail({ orderId }: { orderId: string }) {
     );
   if (!order)
     return (
-      <p role="status" className="shop-loading">
+      <p role="status" className="lk-empty">
         주문을 불러오는 중…
       </p>
     );
   return (
-    <main className="shop-section">
-      <h1 className="shop-page-title">주문 상세</h1>
+    <main className="lk-panel">
+      <h1>주문 상세</h1>
       <p>
         {order.number} · {order.createdLabel}
       </p>
       <p className="mt-3">
         {order.statusLabel} · {order.paymentLabel} · {order.fulfillmentLabel}
       </p>
-      <ul className="shop-cart-list">
+      <ul>
         {order.items.map((item) => (
-          <li key={item.id}>
+          <li key={item.id} className="lk-row lk-line">
             {item.image && (
               <img
                 src={item.image.thumb ?? item.image.url}
                 width={item.image.width}
                 height={item.image.height}
                 alt=""
-                className="w-20"
               />
             )}
             <div>
-              <h2>{item.name}</h2>
-              <p>
-                {item.optionLabel} · {item.quantity}개
-              </p>
+              <b>{item.name}</b>
+              <small>
+                {item.optionLabel}, {item.quantity}개
+              </small>
               <strong>{item.priceLabel}</strong>
             </div>
           </li>
         ))}
       </ul>
-      <dl className="my-8 grid gap-3">
+      <dl className="lk-summary">
         <div>
           <dt>상품 금액</dt>
           <dd>{order.subtotalLabel}</dd>

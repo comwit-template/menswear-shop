@@ -32,14 +32,14 @@ const data = {
 // Feed the real list the next page's searchParams when its category link is clicked.
 function FilterRoute() {
   const [params, setParams] = useState(() =>
-    Promise.resolve({ category: first.id, search: "코튼" }),
+    Promise.resolve({ category: first.slug, search: "코튼" }),
   );
   return (
     <TopLevelLayout>
       <div
         onClickCapture={(e) => {
           const link = (e.target as HTMLElement).closest<HTMLAnchorElement>(
-            ".shop-filters a",
+            ".lk-filter a",
           );
           if (!link) return;
           e.preventDefault();
@@ -77,7 +77,7 @@ export const Categories: Story = {
     await expect(next).toHaveAttribute(
       "href",
       "/products?category=" +
-        second.id +
+        second.slug +
         "&search=" +
         encodeURIComponent("코튼"),
     );
@@ -102,7 +102,7 @@ export const PendingCategory: Story = {
     );
     await expect(canvas.queryByText(product.name)).toBeNull();
     await expect(
-      canvasElement.querySelector('.shop-product-grid[aria-busy="true"]'),
+      canvasElement.querySelector('.lk-grid[aria-busy="true"]'),
     ).toBeVisible();
   },
 };

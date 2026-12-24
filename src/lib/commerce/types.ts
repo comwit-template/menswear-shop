@@ -1,5 +1,6 @@
 import type { ImageAsset } from "@/lib/image";
 import type { Address, SkuOption } from "./index";
+import type { ProductDetail } from "./product-detail";
 export type SkuView = {
   id: string;
   code: string;
@@ -21,6 +22,7 @@ export type ProductView = {
   status: "draft" | "active" | "archived";
   statusLabel: string;
   images: ImageAsset[];
+  detail: ProductDetail;
   skus: SkuView[];
   priceLabel: string;
   createdLabel: string;
@@ -142,6 +144,8 @@ export type SettingsView = {
 export type CartView = {
   items: {
     skuId: string;
+    productId: string;
+    image: ImageAsset | null;
     name: string;
     optionLabel: string;
     quantity: number;

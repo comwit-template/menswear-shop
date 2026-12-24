@@ -1,6 +1,6 @@
 "use client";
 import type { ReactNode } from "react";
-import { Plus, Trash2, Image as ImageIcon } from "lucide-react";
+import { Image as ImageIcon, LayoutList, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/lib/components/ui/button";
 import { Input } from "@/lib/components/ui/input";
 import { Textarea } from "@/lib/components/ui/textarea";
@@ -29,6 +29,7 @@ import {
   AccordionContent,
 } from "@/lib/components/ui/accordion";
 import type { CategoryView, ProductInput } from "@/lib/commerce";
+import { DetailEditor } from "./detail-editor";
 export type ProductEditorProps = {
   open: boolean;
   draft: ProductInput;
@@ -267,6 +268,17 @@ export function ProductEditor(props: ProductEditorProps) {
                   />
                 </TextField>
                 {props.images}
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="story">
+              <AccordionTrigger className="py-3">
+                <span className="flex items-center gap-2">
+                  <LayoutList className="size-4" aria-hidden="true" />
+                  상세페이지
+                </span>
+              </AccordionTrigger>
+              <AccordionContent>
+                <DetailEditor draft={d} onChange={props.onChange} />
               </AccordionContent>
             </AccordionItem>
           </Accordion>

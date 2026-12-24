@@ -44,6 +44,8 @@ export const products = sqliteTable(
       .notNull()
       .default("draft"),
     images: text("images").notNull().default("[]"),
+    /** 상세페이지 본문(`ProductDetail`) JSON. */
+    detail: text("detail").notNull().default("{}"),
     ...timestamps(),
   },
   (t) => [

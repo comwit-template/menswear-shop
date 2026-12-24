@@ -34,3 +34,6 @@ export type UserActions = {
  * Internal actions (for cross-domain dependencies)
  */
 export type InternalUserActions = UserActions;
+
+/** 이 값이 sessionStorage 에 있으면 로그인한 뒤 장바구니로 돌려보낸다. */
+export const RETURN_TO_CART = "shop:return-to-cart";

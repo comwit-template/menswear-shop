@@ -1,0 +1,134 @@
+"use client";
+import Link from "next/link";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { formatMoney } from "@/lib/commerce";
+import { AddressSearch } from "@/lib/components/address-search";
+import { Button } from "@/lib/components/ui/button";
+import { Input } from "@/lib/components/ui/input";
+import { TextField } from "@/lib/components/ui/text-field";
+import { shopText as t } from "@/lib/ui-text";
+import { useBag, type SampleOrder } from "@/services/app/state/shop";
+import { CartSummary } from "@/services/app/page/cart/summary";
+import { OrderLines } from "./order-lines";
+
+const subscribe = () => () => {};
+
+/** 견본 주문서. 적은 배송지는 어디에도 저장하지 않고, 주문은 이 브라우저에만 남긴다. */
+export function SampleCheckout() {
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
+  const bag = useBag();
+  const [order, setOrder] = useState<SampleOrder | null>(null);
+  // 이 화면은 떠난 뒤에도 남아 있으므로, 새로 담으면 다시 주문서를 보여 준다.
+  if (order && !bag.items.length)
+    return (
+      <main className="lk-panel">
+        <h1>주문을 남겼어요</h1>
+        <p>{t.sampleOrder}</p>
+        <Link className="lk-primary" href="/account/orders">
+          주문 내역 보기
+        </Link>
+        <Link className="lk-outline" href="/products">
+          {t.shop}
+        </Link>
+      </main>
+    );
+  if (!ready || !bag.items.length)
+    return (
+      <main className="lk-panel">
+        <h1>주문서</h1>
+        {ready && (
+          <div className="lk-empty">
+            <p>{t.empty}</p>
+            <Link className="lk-primary" href="/products">
+              {t.shop}
+            </Link>
+          </div>
+        )}
+      </main>
+    );
+  return (
+    <main className="lk-panel">
+      <h1>주문서</h1>
+      <OrderLines items={bag.items} />
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          setOrder(bag.placeSampleOrder());
+        }}
+      >
+        <h2>배송지</h2>
+        <AddressFields />
+        <CartSummary {...bag} />
+        <Button
+          className="lk-primary"
+          variant="plain"
+          size="none"
+          type="submit"
+        >
+          {formatMoney(bag.total)} 주문하기
+        </Button>
+        <p>{t.sampleOrder} 적은 배송지도 저장하지 않아요.</p>
+      </form>
+    </main>
+  );
+}
+
+function AddressFields() {
+  const [place, setPlace] = useState({ postalCode: "", address: "" });
+  const detail = useRef<HTMLInputElement>(null);
+  return (
+    <>
+      <TextField label="받는 분">
+        <Input name="name" autoComplete="off" placeholder="홍길동" />
+      </TextField>
+      <TextField label="연락처">
+        <Input
+          name="phone"
+          inputMode="tel"
+          autoComplete="off"
+          placeholder="010-0000-0000"
+        />
+      </TextField>
+      <div className="flex items-end gap-2">
+        <TextField label="우편번호" className="flex-1">
+          <Input
+            name="postalCode"
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={5}
+            placeholder="00000"
+            value={place.postalCode}
+            onChange={(event) =>
+              setPlace({ ...place, postalCode: event.target.value })
+            }
+          />
+        </TextField>
+        <AddressSearch
+          onSelect={(value) => {
+            setPlace(value);
+            // 창이 닫히며 초점을 되돌린 다음에 상세 주소로 옮긴다.
+            window.setTimeout(() => detail.current?.focus(), 300);
+          }}
+        />
+      </div>
+      <TextField label="주소">
+        <Input
+          name="address"
+          autoComplete="off"
+          placeholder="도로명 주소"
+          value={place.address}
+          onChange={(event) =>
+            setPlace({ ...place, address: event.target.value })
+          }
+        />
+      </TextField>
+      <TextField label="상세 주소">
+        <Input ref={detail} name="detail" placeholder="동·호수, 층" />
+      </TextField>
+    </>
+  );
+}

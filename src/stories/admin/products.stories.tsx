@@ -6,7 +6,7 @@ import { adminRoutes } from "@/lib/admin-routes";
 import { adminPageDecorators, adminPageParameters } from "./preview";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { adminCatalog } from "../mocks/admin-api/catalog";
-import { product } from "../fixtures";
+import { filledShop, product } from "../fixtures";
 
 const meta = {
   id: "admin-products",
@@ -22,6 +22,31 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   name: "목록",
   parameters: { apiMock: { data: { products: productRows } } },
+};
+export const FilledShop: Story = {
+  name: "견본 상품을 옮긴 목록",
+  parameters: { apiMock: { data: filledShop } },
+};
+export const DetailPage: Story = {
+  name: "상세페이지 고치기",
+  parameters: { apiMock: { data: filledShop } },
+  play: async ({ canvasElement }) => {
+    const [item] = filledShop.products;
+    await userEvent.click(
+      await within(canvasElement).findByRole("button", {
+        name: item.name + " 수정",
+      }),
+    );
+    const dialog = within(
+      await within(canvasElement.ownerDocument.body).findByRole("dialog"),
+    );
+    await userEvent.click(
+      await dialog.findByRole("button", { name: "상세페이지" }),
+    );
+    await expect(
+      await dialog.findByRole("textbox", { name: "사진 1 제목" }),
+    ).toHaveValue(item.detail.scenes[0].title);
+  },
 };
 export const Empty: Story = {
   name: "빈 화면",
@@ -78,9 +103,9 @@ export const AddOption: Story = {
     await userEvent.click(
       await dialog.findByRole("button", { name: "SKU 추가" }),
     );
-    await expect(
-      dialog.getByRole("textbox", { name: "SKU 코드 2" }),
-    ).toBeVisible();
+    await waitFor(() =>
+      expect(dialog.getByRole("textbox", { name: "SKU 코드 2" })).toBeVisible(),
+    );
   },
 };
 export const Save: Story = {

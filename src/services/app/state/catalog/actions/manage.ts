@@ -29,7 +29,10 @@ export const manageActions = action<DomainActions, AppContext>(
         this.model.page = page;
       }
       async refresh() {
-        await this.model.list.refetch();
+        await Promise.all([
+          this.model.home.refetch(),
+          this.model.list.refetch(),
+        ]);
       }
     }
     return new ManageActions();

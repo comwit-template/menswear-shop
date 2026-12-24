@@ -1,6 +1,25 @@
-# SKU 쇼핑몰 공용 템플릿
+# 로우키 쇼핑몰 템플릿
 
-고객 디자인은 담지 않습니다. 고객 라우트(`/`, `/products`, `/products/[id]`, `/cart`, `/checkout`, `/checkout/result`, `/login`, `/signup`, `/account`, `/account/orders`, `/account/orders/[id]`)는 제목만 있는 빈 깡통 컴포넌트이고, 상품·장바구니·주문·결제 API와 state, 운영 어드민은 완성된 상태로 제공합니다. 파생 프로젝트는 이 템플릿을 복사한 뒤 `.storybook/stories/design-system/design.mdx`와 `src/app/globals.css`의 프로젝트 테마 블록을 자기 브랜드에 맞게 고치고 고객 화면을 채웁니다.
+내 키에 맞는 기장을 골라 사는 남성복 쇼핑몰입니다. 휴대폰에서는 앱처럼 하단 탭으로 움직이고 홈 화면에 설치할 수 있습니다.
+
+> **지금 상태**: 상품·주문·재고 테이블과 관리자는 준비돼 있고, **데이터베이스와 사진 저장소는 아직 연결하지 않았습니다.** 화면에 보이는 상품, 가격, 소재, 치수, 재고, 가게 정보는 모두 견본이고 사진은 AI로 만들었습니다.
+
+- 화면: 홈, 카테고리와 검색, 상품 상세, 코디북, 찜, 장바구니, 주문서, 주문 내역, 마이페이지.
+- 연결하기 전에는 내 키, 찜, 장바구니, 주문이 방문자의 브라우저에만 남습니다. 로그인, 결제, 배송은 없습니다.
+- AI에게 "DB 연결해줘"라고 하면 `open-shop` 스킬이 연결, 견본 옮기기, 관리자 준비, 전환까지 진행합니다.
+- 견본은 `pnpm seed:catalog`로 옮깁니다. 상품 20종의 상세페이지, 옵션, 재고, 사진과 홈 배너, 코디북이 관리자로 그대로 들어갑니다. 다시 실행해도 고친 내용은 덮지 않습니다.
+- 실제 상점은 `NEXT_PUBLIC_SHOP_MODE=live`일 때 열립니다.
+
+| 바꿀 것 | 파일 |
+| --- | --- |
+| 상품, 상세페이지 글, 배너, 코디 | `src/lib/sample-shop/items.ts` |
+| 사진 | `public/lowkey/` (만든 방법은 `docs/lowkey-images.md`) |
+| 가게 정보 | `src/lib/shop-info.ts` |
+| 이름, 소개, 공유 이미지 | `src/lib/seo/site-config.ts`, `src/lib/pwa/config.ts`, `public/og.png` |
+| 메뉴와 화면 문구 | `src/lib/ui-text.ts` |
+| 색과 글씨 | `src/app/globals.css` |
+
+[comwit/template](https://github.com/comwit/template)의 `shop` 브랜치에서 시작했습니다. 아래는 쇼핑몰 공통 기능 설명입니다.
 
 ## 앱 업데이트
 
@@ -23,13 +42,6 @@
 기본 범위는 단일 판매자, 원화 실물상품, 주문당 한 개의 송장입니다. 가상계좌·정기결제·다중 창고·쿠폰·교환 자동화는 포함하지 않습니다. 카드/간편결제는 `useCheckout.actions.pay()`의 `method: "CARD"`로 요청합니다.
 
 ## 실행
-
-소스는 `comwit/template`의 `shop` 브랜치입니다. 공통 기본 템플릿은 같은 저장소의 `main` 브랜치에서 관리합니다.
-
-```bash
-git clone --branch shop --single-branch https://github.com/comwit/template.git my-shop
-cd my-shop
-```
 
 ```bash
 pnpm install

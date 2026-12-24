@@ -24,12 +24,28 @@ resource IDs or `DATABASE_URL`. Do not start the dev server during setup.
 
 ---
 
-## First shop request
+## Current state: sample shop, database not connected
 
-For the first storefront request in a generated project, use the `shop-setup` skill
-while it is installed. It selects a brand reference, preserves commerce/admin
-behavior, guides MCP resource setup and removes only its own bootstrap files
-after successful checks. Do not run that one-time cleanup in this source repository.
+- The tables, migrations and admin are ready. **The database and storage are not
+  connected yet**, and every product, price, measurement and stock number on screen is
+  a sample. Photos are AI-made (`docs/lowkey-images.md`).
+- `src/lib/shop-mode.ts` decides. Unless `NEXT_PUBLIC_SHOP_MODE=live`, `useCatalog`
+  reads `src/lib/sample-shop`, and the height, saved items, bag and orders stay in the
+  visitor's browser (`src/services/app/state/shop.ts`). There is no login or payment.
+- Until then, change products, banners, home sections and looks in
+  `src/lib/sample-shop/items.ts`, photos in `public/lowkey/` and business details in
+  `src/lib/shop-info.ts`.
+- When the user asks to connect a database or storage, edit products in the admin,
+  start selling or take orders, use the `open-shop` skill. It copies this sample into
+  the database with `pnpm seed:catalog`, so the screens stay the same.
+- Never add a second mock path or connect sample orders to payment.
+
+A product's detail page body is `products.detail` (`src/lib/commerce/product-detail.ts`):
+scenes, colours, height comparison, measurements, facts, notice. Three `기장` options,
+shortest first, turn on the height recommendation. "이렇게 입어보세요" comes from the
+lookbook in the home document, so do not store pairings on the product.
+
+---
 
 ## Development Flow
 
@@ -231,8 +247,8 @@ Before shopping UI work, read `docs/shop-design.md`. Keep the home page driven b
 administrator-managed banners, categories and real product listings. Reuse the
 existing `isMobile` decisions and installed mobile shell/route groups; do not run
 first-time app setup again. Preserve checkout's layout and payment widget lifecycle
-when extending navigation. The `0003` storefront migration is source-only until
-separate authorization to apply it to a target database.
+when extending navigation. No migration in `migrations/` has been applied anywhere yet;
+`open-shop` applies them after the user agrees.
 
 <!-- comwit:payment-setup -->
 ## Payment continuation

@@ -1,8 +1,19 @@
 "use client";
 import Link from "next/link";
-import { useUser } from "@/services/app/state/user";
+import { ChevronRight } from "lucide-react";
 import { AppScreen } from "@/lib/components/ui/app-screen";
 import { Button } from "@/lib/components/ui/button";
+import { sampleShop } from "@/lib/shop-mode";
+import { shopText as t } from "@/lib/ui-text";
+import { HeightPicker } from "@/services/app/_components/shop-tools";
+import { useUser } from "@/services/app/state/user";
+
+const LINKS = [
+  [t.saved, "/saved"],
+  [t.cart, "/cart"],
+  ["주문 내역", "/account/orders"],
+];
+
 export default function Account() {
   const user = useUser((s) => ({
     me: s.me.data,
@@ -10,32 +21,40 @@ export default function Account() {
     actions: s.actions,
   }));
   return (
-    <AppScreen bar="tab" title="내 계정">
-      <main className="shop-section">
-        <h1 className="shop-page-title">내 계정</h1>
-        {user.me ? (
-          <div className="space-y-6">
-            <p>{user.me.name}</p>
-            <Button asChild>
-              <Link href="/account/orders">주문 내역</Link>
-            </Button>
-            <Button
-              variant="outline"
-              disabled={user.busy}
-              onClick={() => void user.actions.signOut()}
-            >
-              로그아웃
-            </Button>
+    <AppScreen>
+      <main className="lk-panel">
+        <h1>{user.me ? user.me.name + " 님" : t.account}</h1>
+        {user.me && <p>{user.me.email}</p>}
+        {!user.me && !sampleShop && (
+          <div className="flex gap-2">
+            <Link href="/login" className="lk-primary">
+              로그인
+            </Link>
+            <Link href="/signup" className="lk-outline">
+              회원가입
+            </Link>
           </div>
-        ) : (
-          <div className="flex gap-3">
-            <Button asChild>
-              <Link href="/login">로그인</Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link href="/signup">회원가입</Link>
-            </Button>
+        )}
+        <div>
+          <div className="lk-row">
+            내 기장 추천
+            <HeightPicker />
           </div>
+          {LINKS.map(([name, href]) => (
+            <Link key={href} className="lk-row" href={href}>
+              {name}
+              <ChevronRight size={20} />
+            </Link>
+          ))}
+        </div>
+        {user.me && (
+          <Button
+            variant="outline"
+            disabled={user.busy}
+            onClick={() => void user.actions.signOut()}
+          >
+            로그아웃
+          </Button>
         )}
       </main>
     </AppScreen>

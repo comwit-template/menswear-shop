@@ -33,6 +33,7 @@ export const manageActions = action<CartActions>(({ state }) => {
         await api.setQuantity(skuId, quantity);
         await this.refresh();
       });
+      return this.model.error === null;
     }
   }
   return new CartActions();

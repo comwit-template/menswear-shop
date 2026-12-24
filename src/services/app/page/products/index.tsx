@@ -2,9 +2,8 @@
 
 import { Suspense, use } from "react";
 import { AppScreen } from "@/lib/components/ui/app-screen";
-import { storefrontText as text } from "@/lib/ui-text";
-import { ProductListSkeleton } from "./skeleton";
 import { Catalog } from "./catalog";
+import { ProductListSkeleton } from "./skeleton";
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -12,8 +11,8 @@ type Props = {
 
 export default function Products({ searchParams }: Props) {
   return (
-    <AppScreen bar="tab" title={text.pages.products}>
-      <main className="shop-section">
+    <AppScreen>
+      <main className="lk-wrap lk-list">
         <Suspense fallback={<ProductListSkeleton />}>
           <RouteCatalog searchParams={searchParams} />
         </Suspense>

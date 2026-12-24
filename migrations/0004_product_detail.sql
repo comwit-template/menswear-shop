@@ -1,0 +1,1 @@
+ALTER TABLE `products` ADD `detail` text DEFAULT '{}' NOT NULL;

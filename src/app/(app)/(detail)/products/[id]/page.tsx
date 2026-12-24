@@ -3,9 +3,13 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { entityId } from "@/lib/commerce";
+import { sampleCatalog } from "@/lib/sample-shop";
+import { buildMetadata } from "@/lib/seo";
+import { sampleShop } from "@/lib/shop-mode";
 import { storefrontText } from "@/lib/ui-text";
 import { presentProduct } from "@/server/commerce";
 import { CommerceError, catalogRepository } from "@/server/repository";
+import { ShopActions } from "@/services/app/_components/shop-tools";
 import { ProductDetailSkeleton } from "@/services/app/page/product-detail";
 import { ProductDetailRoute } from "@/services/app/page/product-detail/route";
 
@@ -18,6 +22,7 @@ type Params = Promise<{ id: string }>;
 
 // metadata 용 조회. 잘못된 id·없는·비공개 상품(NOT_FOUND)만 null, 다른 오류는 그대로 던진다.
 async function findProduct(id: string) {
+  if (sampleShop) return sampleCatalog.find(id);
   if (!entityId.safeParse(id).success) return null;
   try {
     return presentProduct(await catalogRepository.findById(id, true));
@@ -44,16 +49,17 @@ export async function generateMetadata({
   const description =
     product.description.split(/\n{2,}/)[0]?.slice(0, 160) || undefined;
   const image = product.images[0];
-  return {
+  const metadata = buildMetadata({
     title: product.name,
     description,
-    openGraph: {
-      title: product.name,
-      description,
-      images: image
-        ? [{ url: image.url, width: image.width, height: image.height }]
-        : undefined,
-    },
+    path: "/products/" + id,
+    ogImage: image?.url,
+  });
+  if (!image) return metadata;
+  const { url, width, height } = image;
+  return {
+    ...metadata,
+    openGraph: { ...metadata.openGraph, images: [{ url, width, height }] },
   };
 }
 
@@ -62,6 +68,7 @@ export default function Page() {
     <DetailScreen
       fallback="/products"
       title="상품"
+      actions={<ShopActions />}
       className="shop-product-screen"
     >
       <Suspense fallback={<ProductDetailSkeleton />}>

@@ -1,6 +1,6 @@
 {
   "schemaFiles": {
-    "src/server/db/schema.ts": "1d62b105283ca72d882a5311d72fec8ac1b47f3a3e371547dbf53fda6d1eaa82",
+    "src/server/db/schema.ts": "5587212042a415860ad0cd500b9c9ec91ffa09af6eab7435ee0cc01a9edda3a6",
     "src/server/db/plugin/auth/app-schema.ts": "fa15cb45aa66a18b06a5cdd61e5eb8622b79936ca25a1e2473823ddf3169293f",
     "src/server/db/plugin/auth/admin-schema.ts": "9a8361b999bf993723dc1ba8d0587b0d09214523186607164a24097afb4c9f83"
   },
@@ -1889,6 +1889,12 @@
           "primaryKey": false
         },
         {
+          "name": "detail",
+          "type": "text",
+          "nullable": false,
+          "primaryKey": false
+        },
+        {
           "name": "created_at",
           "type": "integer",
           "nullable": false,
@@ -2619,7 +2625,7 @@
       "intercepted": false
     },
     {
-      "file": "src/app/(app)/(top-level)/cart/page.tsx",
+      "file": "src/app/(app)/(detail)/cart/page.tsx",
       "path": "/cart",
       "intercepted": false
     },
@@ -2639,6 +2645,11 @@
       "intercepted": false
     },
     {
+      "file": "src/app/(app)/(top-level)/looks/page.tsx",
+      "path": "/looks",
+      "intercepted": false
+    },
+    {
       "file": "src/app/offline/page.tsx",
       "path": "/offline",
       "intercepted": false
@@ -2651,6 +2662,11 @@
     {
       "file": "src/app/(app)/(detail)/products/[id]/page.tsx",
       "path": "/products/[id]",
+      "intercepted": false
+    },
+    {
+      "file": "src/app/(app)/(top-level)/saved/page.tsx",
+      "path": "/saved",
       "intercepted": false
     },
     {

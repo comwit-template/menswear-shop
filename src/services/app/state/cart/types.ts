@@ -8,6 +8,6 @@ export type CartState = {
 };
 export type CartActions = {
   add(skuId: string, quantity: number): Promise<boolean>;
-  setQuantity(skuId: string, quantity: number): Promise<void>;
+  setQuantity(skuId: string, quantity: number): Promise<boolean>;
   refresh(): Promise<void>;
 };

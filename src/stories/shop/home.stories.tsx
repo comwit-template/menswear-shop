@@ -7,7 +7,7 @@ import Home, {
   NewArrivalsSkeleton,
 } from "@/services/app/page/home";
 import TopLevelLayout from "@/app/(app)/(top-level)/layout";
-import { product } from "../fixtures";
+import { filledShop, product } from "../fixtures";
 const meta = {
   title: "쇼핑몰/홈",
   parameters: { nextjs: { navigation: { pathname: "/" } } },
@@ -25,6 +25,10 @@ const meta = {
 } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
+export const FullHome: Story = {
+  name: "진열을 모두 채운 홈",
+  parameters: { apiMock: { data: filledShop } },
+};
 export const ProductsOnly: Story = { name: "배너 없음 · 실제 상품" };
 export const ManagedCollection: Story = {
   name: "관리자 진열",
@@ -33,6 +37,7 @@ export const ManagedCollection: Story = {
       data: {
         storefront: {
           banners: [],
+          looks: [],
           collections: [
             { title: "관리자가 등록한 진열", productIds: [product.id] },
           ],
@@ -78,6 +83,7 @@ export const ManagedBanners: Story = {
             exampleBanner("두 번째 배너", "#455749", "/products/" + product.id),
           ],
           collections: [],
+          looks: [],
         },
       },
     },
@@ -87,10 +93,10 @@ export const ManagedBanners: Story = {
     const region = within(
       await canvas.findByRole("region", { name: "스토어 배너" }),
     );
-    await expect(region.getAllByRole("img")).toHaveLength(2);
+    await expect(region.getByAltText("첫 배너")).toHaveClass("is-shown");
     await expect(region.queryByAltText("비공개 배너")).toBeNull();
     await userEvent.click(region.getByRole("button", { name: "다음 배너" }));
-    await expect(await region.findByText("2 / 2")).toBeVisible();
+    await expect(region.getByAltText("두 번째 배너")).toHaveClass("is-shown");
     await expect(
       region.getByRole("link", { name: "두 번째 배너" }),
     ).toHaveAttribute("href", "/products/" + product.id);
