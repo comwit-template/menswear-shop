@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useLayoutEffect, useRef } from "react";
 import { Search } from "lucide-react";
 import { Button } from "@/lib/components/ui/button";
 import { Input } from "@/lib/components/ui/input";
@@ -19,6 +19,17 @@ export function Catalog({ params }: { params: URLSearchParams }) {
   const selected = categories.data.find((category) => category.slug === slug);
   const search = (params.get("search") ?? "").trim().slice(0, 120);
   const edit = params.get("edit") ?? "";
+
+  // 좁은 화면에서 뒤쪽 카테고리를 골라도 선택한 칩이 보이게 칩 줄만 옆으로 민다.
+  const chips = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const row = chips.current;
+    const chip = row?.querySelector<HTMLElement>("[aria-current]");
+    if (!row || !chip) return;
+    const offset =
+      chip.getBoundingClientRect().left - row.getBoundingClientRect().left;
+    row.scrollLeft += offset - (row.clientWidth - chip.clientWidth) / 2;
+  }, [slug, edit]);
 
   function hrefFor(key: "category" | "search", value: string) {
     const next = new URLSearchParams(params);
@@ -70,7 +81,7 @@ export function Catalog({ params }: { params: URLSearchParams }) {
         </Button>
       </form>
       <nav className="lk-filter" aria-label={text.categories}>
-        <div>
+        <div ref={chips}>
           <Link
             href={hrefFor("category", "")}
             aria-current={!slug && !edit ? "page" : undefined}

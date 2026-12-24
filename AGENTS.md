@@ -35,6 +35,8 @@ resource IDs or `DATABASE_URL`. Do not start the dev server during setup.
 - Until then, change products, banners, home sections and looks in
   `src/lib/sample-shop/items.ts`, photos in `public/lowkey/` and business details in
   `src/lib/shop-info.ts`.
+- After the first deployment, register the live address as `SITE_URL` with `upsert_envs`
+  and publish once more. Share images and the sitemap need it.
 - When the user asks to connect a database or storage, edit products in the admin,
   start selling or take orders, use the `open-shop` skill. It copies this sample into
   the database with `pnpm seed:catalog`, so the screens stay the same.

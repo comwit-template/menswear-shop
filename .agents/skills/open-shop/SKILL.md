@@ -37,8 +37,8 @@ Run only the missing steps. Never print environment values.
    registers 20 products with their detail pages, options and stock, 3 banners, 2 home
    sections and 8 looks. It takes a few minutes.
 5. **Settings.** Put these in the local `.env` and in `upsert_envs`:
-   `NEXT_PUBLIC_SHOP_MODE=live`, `APP_URL` (the deployed address in `upsert_envs`, the
-   local one in `.env`), `SHOP_NAME`, and different long random values for
+   `NEXT_PUBLIC_SHOP_MODE=live`, `APP_URL` and `SITE_URL` (the deployed address in
+   `upsert_envs`; the local one in `.env`, without `SITE_URL`), `SHOP_NAME`, and different long random values for
    `APP_AUTH_SECRET` and `ADMIN_AUTH_SECRET` if missing. Keep existing secrets, since
    changing them signs everyone out. Set the admin path with `pnpm admin:path` and
    register `NEXT_PUBLIC_ADMIN_BASE_PATH` too.
