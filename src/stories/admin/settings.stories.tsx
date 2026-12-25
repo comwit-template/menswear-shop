@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import SettingsPage from "@/services/admin/page/settings";
 import { adminRoutes } from "@/lib/admin-routes";
 import { adminPageDecorators, adminPageParameters } from "./preview";
-import { filledShop, settings } from "../fixtures";
+import { settings } from "../fixtures";
 
 const meta = {
   id: "admin-settings",
@@ -40,9 +40,4 @@ export const Connected: Story = {
       },
     },
   },
-};
-
-export const FilledHome: Story = {
-  name: "홈과 코디북을 모두 채움",
-  parameters: { apiMock: { data: filledShop } },
 };

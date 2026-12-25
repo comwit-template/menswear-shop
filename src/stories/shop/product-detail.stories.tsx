@@ -10,7 +10,7 @@ import ProductDetail, {
 } from "@/services/app/page/product-detail";
 import Products from "@/services/app/page/products";
 import { catalog } from "../mocks/app-api/catalog";
-import { filledShop, product } from "../fixtures";
+import { filledShop, product, reviewExamples } from "../fixtures";
 
 /** 정식 라우트 `products/[id]` 와 같은 경계: 상세 뼈대 fallback 안에서 뷰 하나가 `.suspend(id)` 한다. */
 function Route({ productId }: { productId: string | undefined }) {
@@ -98,6 +98,29 @@ export const FullPage: Story = {
     ).id,
   },
   parameters: { apiMock: { data: filledShop } },
+};
+
+/** 사진과 키, 핏을 적은 리뷰. 키 구간을 누르면 그 리뷰만 남는다. */
+export const WithReviews: Story = {
+  name: "리뷰 걸러 보기",
+  args: { productId: "tuck-slacks" },
+  parameters: {
+    apiMock: {
+      data: {
+        ...filledShop,
+        content: { ...filledShop.content, reviews: reviewExamples },
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await canvas.findByText(reviewExamples[1].content);
+    await userEvent.click(canvas.getByRole("button", { name: "키 163–168cm" }));
+    await waitFor(() =>
+      expect(canvas.queryByText(reviewExamples[1].content)).toBeNull(),
+    );
+    await expect(canvas.getByText(reviewExamples[0].content)).toBeVisible();
+  },
 };
 
 export const LongProduct: Story = {

@@ -15,7 +15,10 @@ import type {
   CustomerView,
   SettingsView,
 } from "@/lib/commerce";
+import type { ReviewRow } from "@/lib/content";
 import { sampleData } from "@/lib/sample-shop";
+import { sampleContent } from "@/lib/sample-shop/content-items";
+import type { MockContent } from "./mocks/content";
 import type { ListQuery } from "@/services/admin/_components/commerce";
 export const product: ProductView = {
   id: "0195aa00-1111-7111-8111-111111111111",
@@ -94,6 +97,9 @@ export const order: OrderView = {
   createdLabel: kstCompactDateTime(new Date("2026-10-14T10:00:00+09:00")),
   expiresLabel: kstCompactDateTime(new Date("2026-10-14T10:30:00+09:00")),
   subtotalLabel: formatMoney(58000),
+  discount: 0,
+  discountLabel: "-0원",
+  couponName: null,
   shippingFee: 0,
   shippingLabel: "0원",
   address: {
@@ -116,6 +122,8 @@ export const order: OrderView = {
       quantity: 2,
       refundedQuantity: 0,
       refundableQuantity: 2,
+      discount: 0,
+      refundedAmount: 0,
       image: null,
     },
   ],
@@ -182,7 +190,54 @@ export function listQuery<T>(
   };
 }
 
-/** 견본 상품과 진열을 관리자가 모두 등록한 상태로 옮긴 apiMock 데이터. */
+const content = sampleContent();
+const productNamed = (id: string) =>
+  sampleData.products.find((item) => item.id === id)!;
+/** 스토리에서만 쓰는 리뷰. 견본 상점과 `seed:catalog` 에는 들어가지 않는다. */
+export const reviewExamples: ReviewRow[] = [
+  {
+    id: "review-1",
+    productId: "tuck-slacks",
+    productName: productNamed("tuck-slacks").name,
+    author: "예**",
+    rating: 5,
+    content:
+      "스토리북 예시 리뷰입니다. 사진과 키, 핏이 함께 나오는 모습을 봅니다.",
+    images: [productNamed("tuck-slacks").images[0]],
+    attributes: [
+      { name: "키", value: "165cm" },
+      { name: "몸무게", value: "60kg" },
+      { name: "핏", value: "잘 맞아요" },
+    ],
+    optionLabel: "블랙 · 기본 94cm · M",
+    dateLabel: "2026. 10. 14.",
+    reply: "스토리북 예시 답글입니다.",
+    status: "visible",
+    statusLabel: "공개",
+    featured: true,
+  },
+  {
+    id: "review-2",
+    productId: "tuck-slacks",
+    productName: productNamed("tuck-slacks").name,
+    author: "시**",
+    rating: 4,
+    content: "스토리북 예시 리뷰입니다. 사진이 없는 리뷰입니다.",
+    images: [],
+    attributes: [
+      { name: "키", value: "171cm" },
+      { name: "핏", value: "커요" },
+    ],
+    optionLabel: "그레이 · 롱 98cm · L",
+    dateLabel: "2026. 10. 12.",
+    reply: null,
+    status: "visible",
+    statusLabel: "공개",
+    featured: false,
+  },
+];
+
+/** 견본 상품, 진열, 이벤트를 관리자가 모두 등록한 상태로 옮긴 apiMock 데이터. */
 export const filledShop = {
   products: sampleData.products.map((item) => ({
     ...item,
@@ -191,14 +246,28 @@ export const filledShop = {
   categories: sampleData.categories,
   storefront: {
     banners: sampleData.home.banners,
-    collections: sampleData.home.collections.map(({ title, products }) => ({
-      title,
-      productIds: products.map((item) => item.id),
-    })),
+    announcements: content.announcements,
+    collections: sampleData.home.sections.flatMap((section) =>
+      section.type === "products"
+        ? [
+            {
+              title: section.title,
+              productIds: section.products.map((item) => item.id),
+            },
+          ]
+        : [],
+    ),
     looks: sampleData.home.looks.map(({ title, image, products }) => ({
       title,
       image,
       productIds: products.map((item) => item.id),
     })),
   },
+  content: {
+    ...content,
+    events: content.events.map((event) => ({ ...event, id: event.slug })),
+    articles: content.articles.map((item) => ({ ...item, id: item.slug })),
+    claims: [],
+    reviews: [],
+  } satisfies MockContent,
 };
