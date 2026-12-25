@@ -8,7 +8,16 @@ import { brandName } from "@/lib/shop-info";
 import type { StorefrontView } from "@/lib/storefront";
 import type { CatalogAPI } from "@/services/app/api/catalog";
 import type { StorefrontAPI } from "@/services/app/api/storefront";
+import {
+  sampleContentApis,
+  sampleCoupons,
+  sampleHomeContent,
+  sampleNotices,
+  sampleReviews,
+} from "./content";
 import { banners, collections, groups, items, looks } from "./items";
+
+export { sampleCoupons, sampleNotices, sampleReviews };
 
 const photo = (name: string, width: number, height: number) => ({
   url: `/lowkey/${name}.webp`,
@@ -109,31 +118,51 @@ const wide = (file: string) =>
     ? photo(file, 1983, 793)
     : photo(file, 1400, 1120);
 
-const home: StorefrontView = {
-  name: brandName,
-  categories,
-  banners: banners.map(({ file, ...banner }) => ({
-    ...banner,
-    image: wide(file),
-    enabled: true,
-  })),
-  collections: collections.map(({ title, ids }) => ({
-    title,
-    products: pick(ids),
-  })),
-  looks: looks.map(({ title, file, ids }) => ({
-    title,
-    image: wide(file),
-    products: pick(ids),
-  })),
+/** 이벤트 기간과 띠 안내가 오늘에 맞게 나오도록 부를 때마다 만든다. */
+const home = (): StorefrontView => {
+  const { sections, ...content } = sampleHomeContent();
+  return {
+    name: brandName,
+    categories,
+    banners: banners.map(({ file, ...banner }) => ({
+      ...banner,
+      image: wide(file),
+      enabled: true,
+    })),
+    sections: [
+      { type: "banners" },
+      { type: "categories" },
+      ...collections.map(({ title, ids }) => ({
+        type: "products" as const,
+        source: "manual" as const,
+        title,
+        products: pick(ids),
+      })),
+      ...sections,
+    ],
+    looks: looks.map(({ title, file, ids }) => ({
+      title,
+      image: wide(file),
+      products: pick(ids),
+    })),
+    ...content,
+  };
 };
 
 /** 테스트, 스토리, `pnpm seed:catalog` 가 함께 쓰는 견본 내용. */
-export const sampleData = { products, categories, home };
+export const sampleData = {
+  products,
+  categories,
+  get home() {
+    return home();
+  },
+};
 
 export const sampleStorefront: StorefrontAPI = {
-  find: async () => structuredClone(home),
+  find: async () => structuredClone(home()),
 };
+export const { events: sampleEvents, articles: sampleArticles } =
+  sampleContentApis(productById);
 
 const compact = (text: string) =>
   text.normalize("NFC").replaceAll(/\s/g, "").toLowerCase();

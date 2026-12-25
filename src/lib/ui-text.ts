@@ -242,6 +242,11 @@ export const shopText = {
     ["기장별 팬츠", "/products?edit=length"],
     ["코디북", "/looks"],
   ],
+  /** 이름, 주소, 내용이 있는지 보는 메뉴 이름. */
+  contentNav: [
+    ["이벤트", "/events", "events"],
+    ["매거진", "/magazine", "articles"],
+  ],
   edits: { pick: "이번 주 추천", new: "신상품", length: "기장별 팬츠" },
   keywords: ["데님", "니트", "레더", "슬랙스"],
   home: `${shopInfo.name} 홈`,

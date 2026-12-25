@@ -8,6 +8,13 @@ import {
   type ProductView,
   type SkuView,
 } from "@/lib/commerce";
+import {
+  FREE_SHIPPING_FROM,
+  SAMPLE_KEY,
+  SHIPPING_FEE,
+} from "@/lib/sample-shop/bag";
+import { readText, writeText } from "@/lib/sample-shop/browser";
+import { spendSampleCoupon } from "@/lib/sample-shop/content";
 import { sampleShop } from "@/lib/shop-mode";
 
 type Line = CartView["items"][number];
@@ -26,9 +33,7 @@ type Saved = {
 };
 
 /** 이 브라우저에 남기는 값: 내 키, 찜, 로그인 전 장바구니, 견본 주문. 견본과 실제 상점은 따로 둔다. */
-const KEY = sampleShop ? "lowkey:sample:1" : "lowkey:shop:1";
-const SHIPPING_FEE = 3000;
-const FREE_SHIPPING_FROM = 50000;
+const KEY = sampleShop ? SAMPLE_KEY : "lowkey:shop:1";
 const initial: Saved = { height: 0, likes: [], bag: [], orders: [] };
 
 function subscribe(onChange: () => void) {
@@ -39,15 +44,7 @@ function subscribe(onChange: () => void) {
     window.removeEventListener(KEY, onChange);
   };
 }
-/** 저장을 막은 브라우저나 미리보기 창에서는 이 탭이 열려 있는 동안만 기억한다. */
-let unsaved: string | null = null;
-function raw() {
-  try {
-    return localStorage.getItem(KEY) ?? unsaved;
-  } catch {
-    return unsaved;
-  }
-}
+const raw = () => readText(KEY);
 function read(value: string | null): Saved {
   try {
     const data = value ? JSON.parse(value) : null;
@@ -59,13 +56,7 @@ function read(value: string | null): Saved {
   return initial;
 }
 function save(change: Partial<Saved>) {
-  const next = JSON.stringify({ ...read(raw()), ...change });
-  try {
-    localStorage.setItem(KEY, next);
-    unsaved = null;
-  } catch {
-    unsaved = next;
-  }
+  writeText(KEY, JSON.stringify({ ...read(raw()), ...change }));
   window.dispatchEvent(new Event(KEY));
 }
 
@@ -135,7 +126,7 @@ export function useBag() {
       total,
     );
   }
-  function placeSampleOrder() {
+  function placeSampleOrder(coupon?: { id: string; discount: number }) {
     const order: SampleOrder = {
       id: String(Date.now()),
       orderedLabel: new Date().toLocaleDateString("ko-KR", {
@@ -149,8 +140,9 @@ export function useBag() {
         quantity,
         image,
       })),
-      totalLabel: formatMoney(subtotal + shipping),
+      totalLabel: formatMoney(subtotal + shipping - (coupon?.discount ?? 0)),
     };
+    if (coupon) spendSampleCoupon(coupon.id);
     save({ bag: [], orders: [order, ...read(raw()).orders].slice(0, 10) });
     return order;
   }

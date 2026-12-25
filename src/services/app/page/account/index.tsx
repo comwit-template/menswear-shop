@@ -1,11 +1,13 @@
 "use client";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ChevronRight } from "lucide-react";
 import { AppScreen } from "@/lib/components/ui/app-screen";
 import { Button } from "@/lib/components/ui/button";
 import { sampleShop } from "@/lib/shop-mode";
 import { shopText as t } from "@/lib/ui-text";
 import { HeightPicker } from "@/services/app/_components/shop-tools";
+import { useCatalog } from "@/services/app/state/catalog";
 import { useUser } from "@/services/app/state/user";
 
 const LINKS = [
@@ -13,6 +15,14 @@ const LINKS = [
   [t.cart, "/cart"],
   ["주문 내역", "/account/orders"],
 ];
+/** 내용이 있을 때만 나온다. */
+const CONTENT_LINKS = [
+  ["쿠폰", "/account/coupons", "coupons"],
+  ["이벤트", "/events", "events"],
+  ["매거진", "/magazine", "articles"],
+  ["공지", "/notices", "notices"],
+  ["자주 묻는 것", "/faq", "faqs"],
+] as const;
 
 export default function Account() {
   const user = useUser((s) => ({
@@ -41,11 +51,11 @@ export default function Account() {
             <HeightPicker />
           </div>
           {LINKS.map(([name, href]) => (
-            <Link key={href} className="lk-row" href={href}>
-              {name}
-              <ChevronRight size={20} />
-            </Link>
+            <LinkRow key={href} name={name} href={href} />
           ))}
+          <Suspense fallback={null}>
+            <ContentLinks />
+          </Suspense>
         </div>
         {user.me && (
           <Button
@@ -58,5 +68,21 @@ export default function Account() {
         )}
       </main>
     </AppScreen>
+  );
+}
+
+function ContentLinks() {
+  const menus = useCatalog((s) => s.home.suspend()).data?.menus;
+  return CONTENT_LINKS.filter(([, , menu]) => menus?.[menu]).map(
+    ([name, href]) => <LinkRow key={href} name={name} href={href} />,
+  );
+}
+
+function LinkRow({ name, href }: { name: string; href: string }) {
+  return (
+    <Link className="lk-row" href={href}>
+      {name}
+      <ChevronRight size={20} />
+    </Link>
   );
 }

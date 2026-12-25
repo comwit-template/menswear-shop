@@ -56,7 +56,8 @@ export function ProductList({
 /** 홈 맨 위 진열과 같은 상품. */
 export function PickList() {
   const home = useCatalog((state) => state.home.suspend()).data;
-  const products = home?.collections[0]?.products ?? [];
+  const lead = home?.sections.find((section) => section.type === "products");
+  const products = lead?.products ?? [];
   return products.length ? (
     <ProductGrid products={products} ordered />
   ) : (

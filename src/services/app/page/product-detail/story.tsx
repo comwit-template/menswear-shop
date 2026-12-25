@@ -4,6 +4,7 @@ import type { ProductView } from "@/lib/commerce";
 import { LookArticle } from "@/services/app/_components/look-article";
 import { HeightPicker } from "@/services/app/_components/shop-tools";
 import { useCatalog } from "@/services/app/state/catalog";
+import { Reviews } from "./reviews";
 import {
   heightRange,
   heightRanges,
@@ -25,6 +26,7 @@ export function Story({ product }: { product: ProductView }) {
       <Suspense>
         <WornWith id={product.id} />
       </Suspense>
+      <Reviews productId={product.id} />
       {product.detail.notice && (
         <p className="lk-notice lk-wrap">{product.detail.notice}</p>
       )}

@@ -6,6 +6,7 @@ import { useCart } from "@/services/app/state/cart";
 import { useUser } from "@/services/app/state/user";
 import { useCheckout, type WidgetSession } from "@/services/app/state/checkout";
 import { CartSummary } from "@/services/app/page/cart/summary";
+import { CouponPicker, useChosenCoupon } from "./coupon-picker";
 import { OrderLines } from "./order-lines";
 import { AddressSearch } from "@/lib/components/address-search";
 import { Button } from "@/lib/components/ui/button";
@@ -22,7 +23,15 @@ export function CheckoutSection() {
     cart: member ? s.cart.load(member.id) : s.cart,
     busy: s.isSaving || s.cart.isLoading,
   }));
-  const { items = [], total = 0, shippingFee: shipping = 0 } = cart.data ?? {};
+  const {
+    items = [],
+    subtotal = 0,
+    shippingFee: shipping = 0,
+  } = cart.data ?? {};
+  const [couponId, setCouponId] = useState<string | null>(null);
+  const coupon = useChosenCoupon(items, member ? couponId : null);
+  const discount = coupon?.discount ?? 0;
+  const total = subtotal + shipping - discount;
   const { actions, pending, error, widget } = useCheckout((s) => ({
     actions: s.actions,
     widget: member ? s.widget.load(member.id) : s.widget,
@@ -55,9 +64,15 @@ export function CheckoutSection() {
     <section className="lk-panel">
       <h1>주문서</h1>
       <OrderLines items={items} />
+      <CouponPicker
+        items={items}
+        selected={coupon?.id ?? null}
+        onChange={(next) => setCouponId(next?.id ?? null)}
+      />
       <CartSummary
-        subtotal={total - shipping}
+        subtotal={subtotal}
         shipping={shipping}
+        discount={discount}
         total={total}
       />
       {widget.isLoading ? (
@@ -97,6 +112,7 @@ export function CheckoutSection() {
               const payload = JSON.stringify({
                 items,
                 address: result.data,
+                couponClaimId: coupon?.id,
                 total,
               });
               if (request.current.payload !== payload)
@@ -108,6 +124,7 @@ export function CheckoutSection() {
                 })),
                 expectedTotal: total,
                 address: result.data,
+                couponClaimId: coupon?.id,
                 requestKey: request.current.key,
               });
               if (prepared) await actions.pay(session);

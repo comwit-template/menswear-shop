@@ -2,10 +2,13 @@ import "server-only";
 import { detailImages } from "../../src/lib/commerce";
 import type { ImageAsset } from "../../src/lib/image";
 import { sampleData } from "../../src/lib/sample-shop";
+import { sampleContent } from "../../src/lib/sample-shop/content-items";
+import { homeSection } from "../../src/lib/storefront";
 import {
   catalogRepository,
   storefrontRepository,
 } from "../../src/server/repository";
+import { contentImages, seedContent } from "./content";
 
 export const SEED_OWNER = "sample-seed";
 const EVERYTHING = {
@@ -23,12 +26,13 @@ export function samplePhotos(): Record<string, string> {
     ]),
     ...home.banners.map((banner) => banner.image),
     ...home.looks.map((look) => look.image),
+    ...contentImages(),
   ].map((image) => image.url);
   return Object.fromEntries(urls.map((url) => [url, "public" + url]));
 }
 
 /**
- * 견본 상품·상세페이지·카테고리·홈·코디북을 DB 로 옮긴다. 중간에 멈춰도 다시 실행하면 없는 것만 채운다.
+ * 견본 상품·상세페이지·카테고리·홈·코디북과 이벤트·쿠폰·매거진·공지를 DB 로 옮긴다. 중간에 멈춰도 다시 실행하면 없는 것만 채운다.
  * 이미 관리자가 고친 상품과 저장한 홈은 덮지 않는다.
  */
 export async function seedCatalog(photos: Record<string, ImageAsset>) {
@@ -120,15 +124,27 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
         ...banner,
         image: uploaded(banner.image),
       })),
-      collections: home.collections.map(({ title, products }) => ({
-        title,
-        productIds: idsOf(products),
-      })),
+      announcements: sampleContent().announcements,
+      sections: [
+        ...home.sections.map((section) =>
+          section.type === "products"
+            ? homeSection("products", {
+                title: section.title,
+                source: section.source,
+                productIds: idsOf(section.products),
+                limit: 24,
+              })
+            : homeSection(section.type),
+        ),
+        // 산 손님의 리뷰를 대표로 걸면 그때부터 나온다.
+        homeSection("reviews"),
+      ],
       looks: home.looks.map(({ title, image, products }) => ({
         title,
         image: uploaded(image),
         productIds: idsOf(products),
       })),
     });
-  return { added, homeKept };
+  const contentAdded = await seedContent(photos, productIds, SEED_OWNER);
+  return { added, homeKept, contentAdded };
 }

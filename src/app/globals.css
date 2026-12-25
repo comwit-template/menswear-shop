@@ -940,6 +940,9 @@ html:has(.lk-shop) {
   align-items: center;
   gap: 20px;
 }
+.lk-foot a {
+  white-space: nowrap;
+}
 .lk-foot strong {
   margin-right: auto;
   color: #151515;
@@ -1349,8 +1352,12 @@ html:has(.lk-shop) {
     padding: 24px 0 32px;
   }
   .lk-foot > div {
-    gap: 14px;
+    flex-wrap: wrap;
+    gap: 12px 14px;
     font-size: 12px;
+  }
+  .lk-foot strong {
+    width: 100%;
   }
   .lk-looks .lk-look,
   .lk-looks .lk-look:nth-child(even),
@@ -1427,4 +1434,538 @@ html:has(.lk-shop) {
 }
 .lk-panel section > .lk-total {
   margin-bottom: 14px;
+}
+
+/* ── 운영 콘텐츠: 띠 안내, 이벤트, 매거진, 쿠폰, 공지, 리뷰 ───────────── */
+.lk-strip {
+  position: relative;
+  height: 36px;
+  overflow: hidden;
+  background: #151515;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+.lk-strip > * {
+  position: absolute;
+  inset: 0;
+  padding: 0 16px;
+  overflow: hidden;
+  line-height: 36px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.35s,
+    transform 0.35s,
+    visibility 0s 0.35s;
+}
+.lk-strip > [data-shown] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+.lk-strip > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lk-more {
+  padding-top: clamp(56px, 6vw, 96px);
+}
+.lk-events,
+.lk-articles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 18px;
+}
+.lk-best > .lk-events,
+.lk-best > .lk-articles {
+  margin-top: 24px;
+}
+.lk-articles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.lk-events a > div,
+.lk-articles a > div {
+  position: relative;
+  aspect-ratio: 5/4;
+  overflow: hidden;
+  background: #f3f3f3;
+  border-radius: 6px;
+}
+.lk-articles a > div {
+  aspect-ratio: 4/5;
+}
+.lk-events img,
+.lk-articles img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% 30%;
+  transition: transform 0.5s;
+}
+.lk-articles img {
+  object-position: center;
+}
+.lk-events a:hover img,
+.lk-articles a:hover img {
+  transform: scale(1.03);
+}
+.lk-events b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 12px;
+  background: #161616;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 32px;
+}
+.lk-events [data-ended] img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.lk-events h3,
+.lk-articles h3 {
+  margin-top: 16px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+}
+.lk-articles h3 {
+  font-size: 17px;
+}
+.lk-events p,
+.lk-articles p {
+  margin-top: 5px;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.lk-events small {
+  display: block;
+  margin-top: 8px;
+  color: var(--lk-dim);
+  font-size: 13px;
+}
+
+.lk-article {
+  padding-bottom: 96px;
+}
+.lk-article-cover {
+  display: block;
+  width: min(100% - 2 * var(--lk-pad), 960px);
+  margin: 40px auto 0;
+  overflow: hidden;
+  background: #f3f3f3;
+}
+.lk-article-cover img {
+  width: 100%;
+  height: auto;
+  max-height: 640px;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+.lk-article > header {
+  width: min(100% - 2 * var(--lk-pad), 720px);
+  margin: 44px auto 0;
+}
+.lk-article > header small {
+  color: var(--lk-dim);
+  font-size: 14px;
+}
+.lk-article > header h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 760;
+  line-height: 1.22;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.lk-article > header p {
+  color: #4d4d4d;
+  font-size: 18px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.lk-article[data-read] .lk-article-cover {
+  width: min(100% - 2 * var(--lk-pad), 720px);
+}
+.lk-article[data-read] .lk-article-cover img {
+  max-height: none;
+}
+.lk-body {
+  display: grid;
+  gap: 48px;
+  margin-top: 48px;
+}
+.lk-body > * {
+  width: min(100% - 2 * var(--lk-pad), 720px);
+  min-width: 0;
+  margin-inline: auto;
+}
+.lk-body > .lk-body-products {
+  width: min(100% - 2 * var(--lk-pad), 1160px);
+}
+.lk-body figure[data-tall] {
+  max-width: 520px;
+}
+.lk-body figure img {
+  width: 100%;
+  height: auto;
+}
+.lk-body figcaption {
+  margin-top: 10px;
+  color: var(--lk-dim);
+  font-size: 14px;
+}
+.lk-body-products > h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 740;
+  letter-spacing: -0.045em;
+}
+/* 상품이 넷보다 적으면 글 폭에 맞추고, 다섯이면 한 줄에 다 놓는다. */
+@media (min-width: 769px) {
+  .lk-body > .lk-body-products[data-few] {
+    width: min(100% - 2 * var(--lk-pad), 720px);
+  }
+  .lk-body-products[data-few] .lk-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lk-body-products .lk-grid[data-count="5"] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.lk-body-products .lk-grid > li {
+  display: flex;
+  flex-direction: column;
+}
+.lk-add.lk-add {
+  width: 100%;
+  height: 42px;
+  margin-top: 14px;
+  border: 1px solid #171717;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.lk-body-products .lk-add {
+  margin-top: auto;
+}
+.lk-body-products .lk-card {
+  padding-bottom: 14px;
+}
+.lk-add.lk-add:hover:not(:disabled) {
+  background: #171717;
+  color: #fff;
+}
+
+.lk-prose {
+  color: #333;
+  font-size: 17px;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+.lk-prose h2 {
+  margin: 34px 0 12px;
+  color: #151515;
+  font-size: 23px;
+  font-weight: 740;
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+}
+.lk-prose > :first-child {
+  margin-top: 0;
+}
+.lk-prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lk-panel .lk-prose,
+.lk-faq .lk-prose {
+  font-size: 15px;
+}
+.lk-panel .lk-prose p {
+  color: inherit;
+}
+.lk-panel .lk-row[href] > span {
+  min-width: 0;
+  word-break: keep-all;
+}
+.lk-row > span[data-pinned] {
+  font-weight: 700;
+}
+.lk-row > small {
+  flex: none;
+}
+
+.lk-ticket {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid #171717;
+  border-radius: 6px;
+}
+.lk-article > .lk-ticket {
+  width: min(100% - 2 * var(--lk-pad), 720px);
+  margin: 56px auto 0;
+}
+.lk-ticket > div {
+  flex: 1;
+  min-width: 0;
+}
+.lk-ticket strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 780;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+.lk-ticket b {
+  display: block;
+  margin-top: 4px;
+  font-weight: 600;
+}
+.lk-ticket small {
+  display: block;
+  margin-top: 6px;
+  color: var(--lk-dim);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.lk-ticket .lk-primary {
+  flex: none;
+  width: auto;
+  min-width: 116px;
+}
+.lk-ticket > span {
+  flex: none;
+  color: #151515;
+  font-size: 14px;
+  font-weight: 600;
+}
+.lk-ticket[data-off] {
+  border-color: var(--lk-line);
+  color: #8a8a8a;
+}
+.lk-ticket[data-off] > span {
+  color: #8a8a8a;
+}
+.lk-coupon {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--lk-line);
+}
+.lk-coupon [data-slot="select-trigger"] {
+  height: 46px;
+}
+.lk-row > a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lk-stars {
+  display: inline-flex;
+  gap: 1px;
+}
+.lk-stars svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.5;
+}
+.lk-review-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lk-review-head h2 {
+  margin-right: 6px;
+}
+.lk-review-empty p {
+  margin-top: 14px;
+  color: #4d4d4d;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.lk-reviews > li {
+  padding: 26px 0;
+  border-top: 1px solid var(--lk-line);
+}
+.lk-reviews p {
+  margin: 10px 0;
+  line-height: 1.7;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+.lk-reviews small {
+  display: block;
+  color: var(--lk-dim);
+  font-size: 13px;
+}
+.lk-review-photos {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+.lk-review-photos img {
+  width: 96px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.lk-reply {
+  padding: 14px 16px;
+  background: #f6f6f6;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.lk-reply b {
+  display: block;
+}
+.lk-reviews[data-cards] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 18px;
+  margin-top: 24px;
+}
+.lk-rate {
+  display: flex;
+}
+.lk-rate button {
+  width: 44px;
+  height: 44px;
+}
+.lk-rate svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.4;
+}
+.lk-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lk-choice button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid #dcdcdc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+.lk-choice button[aria-pressed="true"] {
+  border-color: #171717;
+  background: #171717;
+  color: #fff;
+}
+@media (max-width: 768px) {
+  .lk-strip {
+    height: calc(32px + var(--app-safe-area-top, env(safe-area-inset-top)));
+    font-size: 12px;
+  }
+  .lk-strip > * {
+    top: var(--app-safe-area-top, env(safe-area-inset-top));
+    line-height: 32px;
+  }
+  /* 띠가 있으면 위쪽 안전 영역은 띠가 채운다. */
+  .lk-strip + .shop-header {
+    height: 56px;
+    padding-top: 0;
+  }
+  .lk-more {
+    padding-top: 48px;
+  }
+  .lk-events {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .lk-articles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 10px;
+  }
+  .lk-events h3 {
+    font-size: 18px;
+    margin-top: 13px;
+  }
+  .lk-articles h3 {
+    font-size: 15px;
+    margin-top: 11px;
+  }
+  .lk-events p,
+  .lk-articles p {
+    font-size: 14px;
+  }
+  .lk-article {
+    padding-bottom: 64px;
+  }
+  .lk-article-cover,
+  .lk-article[data-read] .lk-article-cover {
+    width: 100%;
+    margin-top: 0;
+  }
+  .lk-article-cover img {
+    max-height: 72dvh;
+  }
+  .lk-article > header {
+    margin-top: 28px;
+  }
+  .lk-article[data-read] .lk-article-cover {
+    margin-top: 28px;
+  }
+  .lk-article > header p {
+    font-size: 16px;
+  }
+  .lk-body {
+    gap: 38px;
+    margin-top: 34px;
+  }
+  .lk-body-products > h2 {
+    font-size: 19px;
+  }
+  .lk-prose {
+    font-size: 16px;
+  }
+  .lk-prose h2 {
+    font-size: 20px;
+  }
+  .lk-ticket {
+    gap: 12px;
+    padding: 16px;
+  }
+  .lk-ticket strong {
+    font-size: 22px;
+  }
+  .lk-ticket .lk-primary {
+    min-width: 98px;
+    height: 46px;
+  }
+  .lk-reviews[data-cards] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 600px) and (max-width: 768px) {
+  .lk-events {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-strip > * {
+    transition: none;
+  }
 }

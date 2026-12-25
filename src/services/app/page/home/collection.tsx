@@ -4,13 +4,12 @@ import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { Button } from "@/lib/components/ui/button";
 import { shopText as t } from "@/lib/ui-text";
-import type { CategoryView } from "@/lib/commerce";
-import type { StorefrontView } from "@/lib/storefront";
+import type { CategoryView, ProductView } from "@/lib/commerce";
 import { ProductGrid } from "@/services/app/_components/product-card";
 import { HeightPicker } from "@/services/app/_components/shop-tools";
 
 type Props = {
-  collection: StorefrontView["collections"][number];
+  collection: { title: string; products: ProductView[] };
   href: string;
 };
 
@@ -62,14 +61,16 @@ export function LeadCollection({
   );
 }
 
-function Heading({ title, href }: { title: string; href: string }) {
+export function Heading({ title, href }: { title: string; href?: string }) {
   return (
     <div className="lk-section">
       <h2>{title}</h2>
-      <Link href={href}>
-        {t.viewAll}
-        <ChevronRight size={16} />
-      </Link>
+      {href && (
+        <Link href={href}>
+          {t.viewAll}
+          <ChevronRight size={16} />
+        </Link>
+      )}
     </div>
   );
 }

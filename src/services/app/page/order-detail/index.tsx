@@ -4,6 +4,7 @@ import { Button } from "@/lib/components/ui/button";
 import { sampleShop } from "@/lib/shop-mode";
 import { SampleOrders } from "@/services/app/page/orders";
 import { Alert } from "@/lib/components/ui/alert";
+import { OrderItems } from "./order-items";
 export { OrderDetailSkeleton } from "./skeleton";
 export default function OrderDetail({ orderId }: { orderId: string }) {
   return sampleShop ? <SampleOrders /> : <MemberOrder orderId={orderId} />;
@@ -39,32 +40,18 @@ function MemberOrder({ orderId }: { orderId: string }) {
       <p className="mt-3">
         {order.statusLabel} · {order.paymentLabel} · {order.fulfillmentLabel}
       </p>
-      <ul>
-        {order.items.map((item) => (
-          <li key={item.id} className="lk-row lk-line">
-            {item.image && (
-              <img
-                src={item.image.thumb ?? item.image.url}
-                width={item.image.width}
-                height={item.image.height}
-                alt=""
-              />
-            )}
-            <div>
-              <b>{item.name}</b>
-              <small>
-                {item.optionLabel}, {item.quantity}개
-              </small>
-              <strong>{item.priceLabel}</strong>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <OrderItems order={order} />
       <dl className="lk-summary">
         <div>
           <dt>상품 금액</dt>
           <dd>{order.subtotalLabel}</dd>
         </div>
+        {order.discount > 0 && (
+          <div>
+            <dt>쿠폰 할인{order.couponName && ` (${order.couponName})`}</dt>
+            <dd>{order.discountLabel}</dd>
+          </div>
+        )}
         <div>
           <dt>배송비</dt>
           <dd>{order.shippingLabel}</dd>

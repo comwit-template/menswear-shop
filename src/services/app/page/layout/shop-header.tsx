@@ -4,7 +4,9 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { useMobile } from "@comwit/ui";
 import { shopText as t } from "@/lib/ui-text";
+import { AnnouncementBar } from "@/services/app/_components/announcement-bar";
 import { ShopActions, Wordmark } from "@/services/app/_components/shop-tools";
+import { useCatalog } from "@/services/app/state/catalog";
 
 /**
  * 상세, 로그인, 주문서의 데스크톱 머리글. 휴대폰에서는 화면마다 뒤로가기 바가 있어 그리지 않는다.
@@ -12,11 +14,29 @@ import { ShopActions, Wordmark } from "@/services/app/_components/shop-tools";
  */
 export function DesktopShopNavigation() {
   const { isMobile, detected } = useMobile();
-  return detected && isMobile ? null : <Header className="lk-desktop" />;
+  return detected && isMobile ? null : (
+    <>
+      <Strip className="lk-desktop" />
+      <Header className="lk-desktop" />
+    </>
+  );
 }
 
 export function ShopHeader() {
-  return <Header />;
+  return (
+    <>
+      <Strip />
+      <Header />
+    </>
+  );
+}
+
+function Strip({ className }: { className?: string }) {
+  return (
+    <Suspense fallback={null}>
+      <AnnouncementBar className={className} />
+    </Suspense>
+  );
 }
 
 function Header({ className = "" }: { className?: string }) {
@@ -27,6 +47,9 @@ function Header({ className = "" }: { className?: string }) {
         <nav aria-label="쇼핑 메뉴" className="lk-desktop">
           <Suspense fallback={<Menu current="" />}>
             <CurrentMenu />
+          </Suspense>
+          <Suspense fallback={null}>
+            <ContentMenu />
           </Suspense>
         </nav>
         <ShopActions desktop />
@@ -39,6 +62,23 @@ function CurrentMenu() {
   const path = usePathname();
   const edit = useSearchParams().get("edit");
   return <Menu current={edit ? `${path}?edit=${edit}` : path} />;
+}
+
+/** 내용이 있을 때만 나오는 메뉴. */
+function ContentMenu() {
+  const path = usePathname();
+  const menus = useCatalog((s) => s.home.suspend()).data?.menus;
+  return t.contentNav
+    .filter(([, , menu]) => menus?.[menu])
+    .map(([label, href]) => (
+      <Link
+        key={href}
+        href={href}
+        aria-current={path === href ? "page" : undefined}
+      >
+        {label}
+      </Link>
+    ));
 }
 
 function Menu({ current }: { current: string }) {

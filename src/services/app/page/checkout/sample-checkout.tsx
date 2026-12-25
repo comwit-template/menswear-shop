@@ -9,6 +9,7 @@ import { TextField } from "@/lib/components/ui/text-field";
 import { shopText as t } from "@/lib/ui-text";
 import { useBag, type SampleOrder } from "@/services/app/state/shop";
 import { CartSummary } from "@/services/app/page/cart/summary";
+import { CouponPicker, useChosenCoupon } from "./coupon-picker";
 import { OrderLines } from "./order-lines";
 
 const subscribe = () => () => {};
@@ -22,6 +23,9 @@ export function SampleCheckout() {
   );
   const bag = useBag();
   const [order, setOrder] = useState<SampleOrder | null>(null);
+  const [couponId, setCouponId] = useState<string | null>(null);
+  const coupon = useChosenCoupon(bag.items, couponId);
+  const discount = coupon?.discount ?? 0;
   // 이 화면은 떠난 뒤에도 남아 있으므로, 새로 담으면 다시 주문서를 보여 준다.
   if (order && !bag.items.length)
     return (
@@ -57,19 +61,29 @@ export function SampleCheckout() {
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          setOrder(bag.placeSampleOrder());
+          setOrder(bag.placeSampleOrder(coupon ?? undefined));
+          setCouponId(null);
         }}
       >
         <h2>배송지</h2>
         <AddressFields />
-        <CartSummary {...bag} />
+        <CouponPicker
+          items={bag.items}
+          selected={coupon?.id ?? null}
+          onChange={(next) => setCouponId(next?.id ?? null)}
+        />
+        <CartSummary
+          {...bag}
+          discount={discount}
+          total={bag.total - discount}
+        />
         <Button
           className="lk-primary"
           variant="plain"
           size="none"
           type="submit"
         >
-          {formatMoney(bag.total)} 주문하기
+          {formatMoney(bag.total - discount)} 주문하기
         </Button>
         <p>{t.sampleOrder} 적은 배송지도 저장하지 않아요.</p>
       </form>
