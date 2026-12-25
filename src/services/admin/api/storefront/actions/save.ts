@@ -2,18 +2,25 @@
 import { createAction } from "@/lib/utils";
 import { requireAdmin } from "@/server/auth";
 import { storefrontRepository, catalogRepository } from "@/server/repository";
-import { storefrontSchema, type StorefrontInput } from "@/lib/storefront";
+import {
+  sectionsOf,
+  storefrontSchema,
+  type StorefrontDocument,
+} from "@/lib/storefront";
 import { commerceAction } from "@/server/commerce";
-async function _save(input: StorefrontInput) {
+async function _save(input: StorefrontDocument) {
   return commerceAction(async () => {
     await requireAdmin();
-    const value = storefrontSchema.parse(input);
-    for (const id of new Set(
-      [...value.collections, ...value.looks].flatMap(
-        (section) => section.productIds,
+    const { collections, sections, ...content } = storefrontSchema.parse(input);
+    const value = {
+      ...content,
+      sections: sectionsOf({ collections, sections }),
+    };
+    await catalogRepository.ensureProducts([
+      ...new Set(
+        [...value.sections, ...value.looks].flatMap((item) => item.productIds),
       ),
-    ))
-      await catalogRepository.findById(id);
+    ]);
     await storefrontRepository.save(value);
   });
 }

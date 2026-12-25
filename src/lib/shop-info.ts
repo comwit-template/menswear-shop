@@ -17,4 +17,21 @@ export const shopInfo = {
   email: "hello@example.com",
 } as const;
 
+/** 리뷰에 함께 적는 항목. 업종에 맞게 바꾼다. 비우면 별점과 글만 받는다. */
+export const reviewFields = [
+  {
+    name: "키",
+    unit: "cm",
+    min: 140,
+    max: 210,
+    ranges: [
+      { label: "162cm까지", min: 0, max: 162 },
+      { label: "163–168cm", min: 163, max: 168 },
+      { label: "169cm부터", min: 169, max: 300 },
+    ],
+  },
+  { name: "몸무게", unit: "kg", min: 35, max: 180 },
+  { name: "핏", options: ["작아요", "잘 맞아요", "커요"] },
+] as const;
+
 export const brandName = shopInfo.englishName || shopInfo.name;
