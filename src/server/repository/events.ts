@@ -77,7 +77,8 @@ export async function findVisible(
     .where(where)
     .orderBy(
       sql`CASE WHEN ${events.endsAt} IS NOT NULL AND ${events.endsAt} <= ${now.getTime()} THEN 1 ELSE 0 END`,
-      desc(events.startsAt),
+      // 시작을 비운 이벤트는 만든 때를 시작으로 본다.
+      desc(sql`COALESCE(${events.startsAt}, ${events.createdAt})`),
       desc(events.id),
     )
     .limit(pageable.limit)

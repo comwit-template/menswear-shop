@@ -144,8 +144,10 @@ describe("이벤트", () => {
     await adminEvents.save(
       draft({ slug: "ended", startsAt: OPEN, endsAt: CLOSE }),
     );
+    // 시작을 비운 이벤트는 방금 만든 것이라 맨 앞에 온다.
+    await adminEvents.save(draft({ slug: "now" }));
     expect((await events.findAll(page)).items.map((item) => item.slug)).toEqual(
-      ["open", "ended"],
+      ["now", "open", "ended"],
     );
   });
   it("본문의 상품은 판매 중인 것만 나오고 쿠폰은 진행 중일 때만 나온다", async () => {
