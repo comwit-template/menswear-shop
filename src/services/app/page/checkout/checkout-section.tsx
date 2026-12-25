@@ -13,6 +13,7 @@ import { Button } from "@/lib/components/ui/button";
 import { TextField } from "@/lib/components/ui/text-field";
 import { Input } from "@/lib/components/ui/input";
 import { formatMoney, addressSchema } from "@/lib/commerce";
+import { useHydrated } from "@/lib/use-hydrated";
 import { toast } from "@/lib/components/ui/toast";
 import { newRequestKey } from "@/lib/commerce-state";
 
@@ -41,6 +42,9 @@ export function CheckoutSection() {
   const request = useRef({ payload: "", key: "" });
   const [place, setPlace] = useState({ postalCode: "", address: "" });
   const detailInput = useRef<HTMLInputElement>(null);
+  // 머리글이 장바구니를 먼저 받아 두면 서버가 그린 첫 화면과 어긋난다. 맞춘 다음에 내용을 그린다.
+  const hydrated = useHydrated();
+  if (!hydrated) return <LoadingCart />;
   if (!member)
     return (
       <div className="lk-panel">
@@ -48,12 +52,7 @@ export function CheckoutSection() {
       </div>
     );
   if (cart.isError) return <p role="alert">{cart.error}</p>;
-  if (busy && !items.length)
-    return (
-      <p className="py-16 text-center text-muted-foreground">
-        장바구니를 불러오는 중입니다.
-      </p>
-    );
+  if (busy && !items.length) return <LoadingCart />;
   if (!items.length)
     return (
       <div className="lk-panel">
@@ -206,5 +205,13 @@ export function CheckoutSection() {
         </>
       )}
     </section>
+  );
+}
+
+function LoadingCart() {
+  return (
+    <p className="py-16 text-center text-muted-foreground">
+      장바구니를 불러오는 중입니다.
+    </p>
   );
 }

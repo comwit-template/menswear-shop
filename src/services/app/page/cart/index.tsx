@@ -1,23 +1,17 @@
 "use client";
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
 import { Minus, Plus, X } from "lucide-react";
 import { formatMoney } from "@/lib/commerce";
 import { sampleShop } from "@/lib/shop-mode";
 import { Button } from "@/lib/components/ui/button";
 import { shopText as t } from "@/lib/ui-text";
+import { useHydrated } from "@/lib/use-hydrated";
 import { useBag } from "@/services/app/state/shop";
 import { CartSummary } from "./summary";
 
-const subscribe = () => () => {};
-
 export default function Cart() {
   // 로그인 전 장바구니는 이 브라우저에 있어서 서버가 그린 첫 화면에는 없다.
-  const ready = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
+  const ready = useHydrated();
   return (
     <main className="lk-panel">
       {ready ? <CartItems /> : <h1>{t.cart}</h1>}

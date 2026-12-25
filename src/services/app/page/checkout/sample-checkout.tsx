@@ -1,26 +1,21 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
 import { formatMoney } from "@/lib/commerce";
 import { AddressSearch } from "@/lib/components/address-search";
 import { Button } from "@/lib/components/ui/button";
 import { Input } from "@/lib/components/ui/input";
 import { TextField } from "@/lib/components/ui/text-field";
 import { shopText as t } from "@/lib/ui-text";
+import { useHydrated } from "@/lib/use-hydrated";
 import { useBag, type SampleOrder } from "@/services/app/state/shop";
 import { CartSummary } from "@/services/app/page/cart/summary";
 import { CouponPicker, useChosenCoupon } from "./coupon-picker";
 import { OrderLines } from "./order-lines";
 
-const subscribe = () => () => {};
-
 /** 견본 주문서. 적은 배송지는 어디에도 저장하지 않고, 주문은 이 브라우저에만 남긴다. */
 export function SampleCheckout() {
-  const ready = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
+  const ready = useHydrated();
   const bag = useBag();
   const [order, setOrder] = useState<SampleOrder | null>(null);
   const [couponId, setCouponId] = useState<string | null>(null);
