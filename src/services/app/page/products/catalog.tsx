@@ -5,8 +5,10 @@ import { useRouter } from "next/navigation";
 import { Suspense, useLayoutEffect, useRef } from "react";
 import { Search } from "lucide-react";
 import { Button } from "@/lib/components/ui/button";
+import { Recover } from "@/lib/components/recover";
 import { Input } from "@/lib/components/ui/input";
 import { shopText as t, storefrontText as text } from "@/lib/ui-text";
+import { LoadFailed } from "@/services/app/_components/load-failed";
 import { HeightPicker } from "@/services/app/_components/shop-tools";
 import { useCatalog } from "@/services/app/state/catalog";
 import { LengthList, PickList, ProductList } from "./product-list";
@@ -107,7 +109,9 @@ export function Catalog({ params }: { params: URLSearchParams }) {
           fallback={<ProductListSkeleton />}
         >
           {edit === "pick" ? (
-            <PickList />
+            <Recover fallback={<LoadFailed text="상품을 불러오지 못했어요." />}>
+              <PickList />
+            </Recover>
           ) : edit === "length" ? (
             <LengthList />
           ) : (

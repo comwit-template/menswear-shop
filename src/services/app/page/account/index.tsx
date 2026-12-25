@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { ChevronRight } from "lucide-react";
+import { Recover } from "@/lib/components/recover";
 import { AppScreen } from "@/lib/components/ui/app-screen";
 import { Button } from "@/lib/components/ui/button";
 import { sampleShop } from "@/lib/shop-mode";
@@ -53,9 +54,11 @@ export default function Account() {
           {LINKS.map(([name, href]) => (
             <LinkRow key={href} name={name} href={href} />
           ))}
-          <Suspense fallback={null}>
-            <ContentLinks />
-          </Suspense>
+          <Recover>
+            <Suspense fallback={null}>
+              <ContentLinks />
+            </Suspense>
+          </Recover>
         </div>
         {user.me && (
           <Button

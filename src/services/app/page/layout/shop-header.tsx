@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { useMobile } from "@comwit/ui";
+import { Recover } from "@/lib/components/recover";
 import { shopText as t } from "@/lib/ui-text";
 import { AnnouncementBar } from "@/services/app/_components/announcement-bar";
 import { ShopActions, Wordmark } from "@/services/app/_components/shop-tools";
@@ -31,11 +32,14 @@ export function ShopHeader() {
   );
 }
 
+// 홈 정보를 받지 못해도 화면은 써야 하므로, 실패하면 띠와 콘텐츠 메뉴만 뺀다.
 function Strip({ className }: { className?: string }) {
   return (
-    <Suspense fallback={null}>
-      <AnnouncementBar className={className} />
-    </Suspense>
+    <Recover>
+      <Suspense fallback={null}>
+        <AnnouncementBar className={className} />
+      </Suspense>
+    </Recover>
   );
 }
 
@@ -48,9 +52,11 @@ function Header({ className = "" }: { className?: string }) {
           <Suspense fallback={<Menu current="" />}>
             <CurrentMenu />
           </Suspense>
-          <Suspense fallback={null}>
-            <ContentMenu />
-          </Suspense>
+          <Recover>
+            <Suspense fallback={null}>
+              <ContentMenu />
+            </Suspense>
+          </Recover>
         </nav>
         <ShopActions desktop />
       </div>

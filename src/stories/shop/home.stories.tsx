@@ -4,6 +4,7 @@ import { expect, userEvent, within } from "storybook/test";
 import Home from "@/services/app/page/home";
 import TopLevelLayout from "@/app/(app)/(top-level)/layout";
 import { emptyStorefront, homeSection } from "@/lib/storefront";
+import { storefront } from "../mocks/app-api/storefront";
 import { filledShop, product, reviewExamples } from "../fixtures";
 const meta = {
   title: "쇼핑몰/홈",
@@ -63,6 +64,27 @@ export const ArrangedSections: Story = {
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent);
     await expect(titles).toEqual(["THIS WEEK", "NEW IN", "REVIEW"]);
+  },
+};
+/** 홈 정보 요청이 실패해도 머리글과 하단 탭은 남고, 본문에서 다시 부를 수 있다. */
+export const Failed: Story = {
+  name: "홈 정보를 받지 못함",
+  parameters: { apiMock: { data: filledShop } },
+  beforeEach: () => {
+    storefront.find.mockRejectedValue(new Error("홈 정보를 받지 못한 예시"));
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      await canvas.findByText("홈을 불러오지 못했어요."),
+    ).toBeVisible();
+    const menu = canvas.getByRole("navigation", { name: "쇼핑 메뉴" });
+    await expect(
+      within(menu).getByRole("link", { name: "신상품" }),
+    ).toBeVisible();
+    await expect(within(menu).queryByRole("link", { name: "이벤트" })).toBe(
+      null,
+    );
   },
 };
 export const Empty: Story = {

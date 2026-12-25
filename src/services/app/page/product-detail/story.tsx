@@ -1,6 +1,7 @@
 "use client";
 import { Suspense } from "react";
 import type { ProductView } from "@/lib/commerce";
+import { Recover } from "@/lib/components/recover";
 import { LookArticle } from "@/services/app/_components/look-article";
 import { HeightPicker } from "@/services/app/_components/shop-tools";
 import { useCatalog } from "@/services/app/state/catalog";
@@ -23,9 +24,11 @@ export function Story({ product }: { product: ProductView }) {
         <Scene key={scene.image.url} scene={scene} flip={index % 2 === 0} />
       ))}
       <Sizes product={product} />
-      <Suspense>
-        <WornWith id={product.id} />
-      </Suspense>
+      <Recover>
+        <Suspense>
+          <WornWith id={product.id} />
+        </Suspense>
+      </Recover>
       <Reviews productId={product.id} />
       {product.detail.notice && (
         <p className="lk-notice lk-wrap">{product.detail.notice}</p>
