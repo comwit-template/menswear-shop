@@ -32,6 +32,9 @@ resource IDs or `DATABASE_URL`. Do not start the dev server during setup.
 - `src/lib/shop-mode.ts` decides. Unless `NEXT_PUBLIC_SHOP_MODE=live`, `useCatalog`
   reads `src/lib/sample-shop`, and the height, saved items, bag and orders stay in the
   visitor's browser (`src/services/app/state/shop.ts`). There is no login or payment.
+- Events, coupons, magazine articles, notices, FAQs and the top announcement line are samples
+  too: `src/lib/sample-shop/content-items.ts`. Their dates are counted from today. There are
+  no sample reviews and none may be invented.
 - Until then, change products, banners, home sections and looks in
   `src/lib/sample-shop/items.ts`, photos in `public/lowkey/` and business details in
   `src/lib/shop-info.ts`.
@@ -67,6 +70,17 @@ A product's detail page body is `products.detail` (`src/lib/commerce/product-det
 scenes, colours, height comparison, measurements, facts, notice. Three `기장` options,
 shortest first, turn on the height recommendation. "이렇게 입어보세요" comes from the
 lookbook in the home document, so do not store pairings on the product.
+
+Operating content (`src/lib/content`, `src/lib/commerce/coupon.ts`, `src/lib/storefront.ts`):
+
+- `orders.subtotal` is the product amount after the coupon discount; the amount before it is
+  `subtotal + discount`. Only the server computes a discount, and a refund returns only what
+  was paid for that line. Never edit the CHECK constraints of existing tables.
+- The home is `sections` in the `storefront_content` document. The server sends only sections
+  that are on and have content, and `menus` tells which menu links to draw. Do not count again
+  on a screen.
+- An event opens and closes by its period at request time. Drafts and events that have not
+  started answer as missing even by their address.
 
 ---
 

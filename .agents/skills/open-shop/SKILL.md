@@ -52,8 +52,8 @@ Run only the missing steps. Never print environment values.
    If the database already holds other tables, stop and ask.
 7. **Copy the shop.** Run `pnpm seed:catalog`. It uploads the photos and registers the
    categories, products with their detail pages, options and stock, banners, home sections
-   and lookbook. It takes a few minutes. It never overwrites a product the owner edited or
-   a saved home.
+   and lookbook, then the coupons, events, magazine, notices and FAQs. It takes a few minutes.
+   It never overwrites what the owner edited, a saved home, or brings back what was deleted.
 8. **Settings.** Put these in the local `.env` and in `upsert_envs`:
    `NEXT_PUBLIC_SHOP_MODE=live`, `APP_URL` and `SITE_URL` (the deployed address in
    `upsert_envs`, see Deploy step 1 in `AGENTS.md`; the local one in `.env`, without
@@ -80,8 +80,10 @@ certifications, origins or allergens; leave out what is unknown and list it at t
 | Categories, products, options, prices, measurements | `groups` and `items` in `src/lib/sample-shop/items.ts`. Replace the sample products; do not mix them with real ones. The rows of the measurement table are the sizes. |
 | Category pictures | `public/lowkey/{category id}.webp` and `PICTURED` in `src/services/app/page/home/category-nav.tsx`. A category without a picture shows its first letter. |
 | Banners, home sections, lookbook | `banners`, `collections` and `looks` in `items.ts`. They point at product ids, so change them with the products. Every product belongs to a look, or its page has no outfit. |
+| Events, coupons, magazine, notices, FAQs, top announcement | `src/lib/sample-shop/content-items.ts`. Write them for the business and its products. Delivery, exchange and coupon rules must be the owner's real rules: ask once, and delete a coupon or event the owner will not honour. Dates are days from today, so the copy starts on the day `seed:catalog` runs. |
+| What a review asks (height, weight, fit) | `reviewFields` in `src/lib/shop-info.ts`. Never write reviews. |
 | Height and length recommendation | Three `기장` options per product, shortest first, and `heightRanges` in `src/services/app/state/shop.ts`. A shop that does not sell by length removes the 기장 options, the 기장별 팬츠 menu in `shopText.nav` and the height button in `shop-tools.tsx` and `page/account`. |
-| Delivery fee and free delivery | `SHIPPING_FEE` and `FREE_SHIPPING_FROM` in `src/services/app/state/shop.ts`, and `SHOP_SHIPPING_FEE` and `SHOP_FREE_SHIPPING_THRESHOLD` in `.env` and `upsert_envs` |
+| Delivery fee and free delivery | `SHIPPING_FEE` and `FREE_SHIPPING_FROM` in `src/lib/sample-shop/bag.ts`, and `SHOP_SHIPPING_FEE` and `SHOP_FREE_SHIPPING_THRESHOLD` in `.env` and `upsert_envs` |
 | Menu, search words, other text | `shopText` in `src/lib/ui-text.ts`, `src/services/app/page/layout/app-tabs.ts`, then `grep -rn "기장\|코디\|바지\|남성" src/services src/app src/lib/seo` |
 | Colors | The `:root` and `.lk-shop` blocks under "가게 테마" in `src/app/globals.css`, `themeColor` in `src/lib/pwa/config.ts`. Keep text contrast at 4.5:1 or more. |
 | Photos | `public/lowkey/`; sizes are set in `src/lib/sample-shop/index.ts`. Use the owner's photos. Without photos, keep the sample ones that still fit and give the owner the list of what to replace. |
@@ -102,7 +104,8 @@ certifications, origins or allergens; leave out what is unknown and list it at t
 - What still uses the sample: photos, texts and details the owner did not give.
 - The live shop looks like the one just checked. Give the full admin address and say where things are:
   상품과 SKU → 수정 → 상세페이지 for photos, text, colours, lengths and measurements;
-  연결 설정 for banners, home sections and the lookbook; 재고 for stock.
+  홈 화면 for the announcement line, banners, home sections and the lookbook; 이벤트, 쿠폰, 매거진,
+  리뷰, 공지와 자주 묻는 것 under 콘텐츠; 재고 for stock.
 - Products, prices, materials, measurements and stock are examples and the photos are
   AI-made. They must be replaced before selling, along with the business details. Each
   detail page says so at the bottom until the owner clears "맨 아래 안내".
