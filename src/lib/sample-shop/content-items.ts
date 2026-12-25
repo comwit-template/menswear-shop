@@ -13,7 +13,7 @@ const wide = (name: string): ImageAsset => ({
   url: `/lowkey/${name}.webp`,
   ...(name.startsWith("campaign")
     ? { width: 1983, height: 793 }
-    : name.endsWith("-height")
+    : name.endsWith("-height") || name.startsWith("event-")
       ? { width: 1500, height: 1000 }
       : { width: 1400, height: 1120 }),
 });

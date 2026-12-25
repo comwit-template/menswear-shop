@@ -18,7 +18,7 @@ export function FileButton({
       <Button
         type="button"
         variant="outline"
-        className="h-20 flex-col px-4"
+        className="h-20 flex-col !rounded-control px-4"
         disabled={busy}
         onClick={() => picker.current?.click()}
       >

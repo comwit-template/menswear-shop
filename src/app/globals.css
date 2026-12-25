@@ -1142,6 +1142,7 @@ html:has(.lk-shop) {
 /* 상세페이지 본문 */
 .lk-story {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(88px, 10vw, 168px);
   padding-bottom: 110px;
 }

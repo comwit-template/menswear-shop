@@ -45,7 +45,7 @@ export const WriteReview: Story = {
     await userEvent.click(dialog.getByRole("button", { name: "4점" }));
     await userEvent.type(dialog.getByLabelText("키 (cm)"), "165");
     await userEvent.click(dialog.getByRole("button", { name: "잘 맞아요" }));
-    await userEvent.type(dialog.getByLabelText(/^리뷰/), "기장이 잘 맞아요");
+    await userEvent.type(dialog.getByRole("textbox", { name: /^리뷰/ }), "기장이 잘 맞아요");
     await userEvent.click(dialog.getByRole("button", { name: "리뷰 남기기" }));
     await waitFor(() =>
       expect(reviews.write).toHaveBeenCalledWith({
