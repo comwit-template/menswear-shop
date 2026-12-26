@@ -103,7 +103,7 @@ const products: ProductView[] = items.map((item) => {
         columns: [...item.measures[0]],
         rows: item.measures.slice(1).map((row) => [...row]),
       },
-      notice: "사진은 AI로 만든 착장 예시이고 가격과 치수는 견본이에요.",
+      notice: "",
     },
     skus,
     priceLabel: formatMoney(item.price),

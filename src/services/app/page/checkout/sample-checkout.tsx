@@ -25,8 +25,8 @@ export function SampleCheckout() {
   if (order && !bag.items.length)
     return (
       <main className="lk-panel">
-        <h1>주문을 남겼어요</h1>
-        <p>{t.sampleOrder}</p>
+        <h1>주문 체험 완료</h1>
+        <p>{t.sampleOrder} 체험 내역은 이 브라우저에서만 볼 수 있습니다.</p>
         <Link className="lk-primary" href="/account/orders">
           주문 내역 보기
         </Link>
@@ -61,6 +61,10 @@ export function SampleCheckout() {
         }}
       >
         <h2>배송지</h2>
+        <p>
+          배송지와 연락처는 비워 두셔도 됩니다. 주문 체험 중 입력한 배송 정보는
+          저장하지 않습니다.
+        </p>
         <AddressFields />
         <CouponPicker
           items={bag.items}
@@ -78,9 +82,9 @@ export function SampleCheckout() {
           size="none"
           type="submit"
         >
-          {formatMoney(bag.total - discount)} 주문하기
+          {formatMoney(bag.total - discount)} 주문 체험하기
         </Button>
-        <p>{t.sampleOrder} 적은 배송지도 저장하지 않아요.</p>
+        <p>{t.sampleOrder}</p>
       </form>
     </main>
   );

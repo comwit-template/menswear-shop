@@ -6,8 +6,8 @@ import { shopText as t } from "@/lib/ui-text";
 export function SampleNotice() {
   return (
     <main className="lk-panel lk-auth">
-      <h1>견본 상점이에요</h1>
-      <p>로그인하지 않아도 상품을 담고 주문서까지 볼 수 있어요.</p>
+      <h1>로그인 없이 주문 체험하기</h1>
+      <p>{t.sampleOrder}</p>
       <Link className="lk-primary" href="/products">
         {t.shop}
       </Link>

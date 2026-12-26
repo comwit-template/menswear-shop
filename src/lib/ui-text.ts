@@ -265,5 +265,5 @@ export const shopText = {
   like: "찜하기",
   unlike: "찜 해제",
   account: "마이페이지",
-  sampleOrder: "견본 상점이라 실제로 결제하거나 배송하지 않아요.",
+  sampleOrder: "실제 주문은 접수하지 않으며 결제와 배송도 없습니다.",
 } as const;

@@ -22,9 +22,12 @@ it("fills every category and links banners, collections and looks to real produc
   }
   const targets = [
     "/looks",
+    "/products?edit=length",
     ...categories.map((category) => "/products?category=" + category.slug),
   ];
   for (const banner of home.banners) expect(targets).toContain(banner.href);
+  if (home.banners.some((banner) => banner.href === "/products?edit=length"))
+    expect(products.some((product) => lengths(product).length > 1)).toBe(true);
   // 상세마다 코디 제안이 나오려면 모든 상품이 한 코디에는 들어가야 한다.
   const worn = new Set(home.looks.flatMap((look) => look.products));
   for (const product of products) expect(worn, product.name).toContain(product);

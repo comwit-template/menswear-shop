@@ -186,7 +186,7 @@ export function PurchaseOptions({
           disabled={busy || !sku}
           onClick={() => void submit(true)}
         >
-          담고 주문하기
+          담고 장바구니 보기
         </Button>
       </div>
     </div>

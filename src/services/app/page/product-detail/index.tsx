@@ -70,8 +70,8 @@ function Detail({ product, busy }: { product: ProductView; busy: boolean }) {
           <details>
             <summary>배송 안내</summary>
             <p>
-              기본 배송비 3,000원, 50,000원 이상 무료배송이에요. 최종 배송비는
-              주문서에서 확인해 주세요.
+              기본 배송비는 3,000원입니다. 쿠폰 할인 전 상품 금액이 50,000원
+              이상이면 무료입니다.
             </p>
           </details>
         </section>

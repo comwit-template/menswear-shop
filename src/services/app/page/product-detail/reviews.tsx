@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { sampleShop } from "@/lib/shop-mode";
 import { Button } from "@/lib/components/ui/button";
 import { Pager } from "@/lib/components/ui/pager";
 import { everyReview, reviewFilters } from "@/lib/content";
@@ -31,8 +32,8 @@ export function Reviews({ productId }: { productId: string }) {
       <section className="lk-review-empty lk-wrap" aria-label="리뷰">
         <h2>리뷰</h2>
         <p>
-          아직 리뷰가 없어요. 옷을 받은 뒤 주문 상세에서 키와 핏을 함께 남겨
-          주세요.
+          아직 리뷰가 없어요.
+          {!sampleShop && " 상품을 받은 뒤 주문 상세에서 리뷰를 남겨 주세요."}
         </p>
       </section>
     );
