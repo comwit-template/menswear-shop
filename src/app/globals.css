@@ -1507,7 +1507,7 @@ html:has(.lk-shop) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 66% 30%;
+  object-position: 58% 30%;
   transition: transform 0.5s;
 }
 .lk-articles img {

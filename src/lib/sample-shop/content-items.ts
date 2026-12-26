@@ -95,8 +95,8 @@ export function sampleContent(now = Date.now()): SampleContent {
         slug: "find-your-length",
         title: "내 기장 찾기 위크",
         summary: "숏, 기본, 롱. 키를 적으면 수선 없이 입을 기장을 골라 드려요.",
-        image: wide("tuck-slacks-height"),
-        mobileImage: tall("tuck-slacks-fit"),
+        image: wide("event-length"),
+        mobileImage: tall("event-length-m"),
         couponId: "PANTS5000",
         startsAt: day(-3),
         endsAt: day(11),
@@ -217,8 +217,8 @@ export function sampleContent(now = Date.now()): SampleContent {
             "## 1. 신발을 신고 잰다\n\n맨발로 재면 1–2cm 짧게 나와요. 자주 신는 신발을 신고, 밑단이 발등에 한 번 닿는 길이를 찾아보세요.\n\n## 2. 통이 넓을수록 길게\n\n와이드 팬츠는 밑단이 신발을 덮어도 어색하지 않아요. 테이퍼드 팬츠는 복숭아뼈가 살짝 보이는 쪽이 깔끔하고요.\n\n## 3. 키로 가늠한다\n\n재기 어렵다면 키를 기준으로 보세요. 162cm까지는 숏, 163–168cm는 기본, 169cm부터는 롱을 먼저 권해요.",
           ),
           image(
-            wide("chino-pants-height"),
-            "키가 다른 세 사람이 같은 치노 팬츠를 입고 나란히 선 모습",
+            wide("event-measure"),
+            "치노 팬츠 옆선을 따라 허리에서 밑단까지 줄자를 댄 손",
           ),
           products(
             "기장을 고를 수 있는 바지",
@@ -245,6 +245,10 @@ export function sampleContent(now = Date.now()): SampleContent {
           ),
           text(
             "## 앞코가 단단한 더비\n\n조금 갖춰 입고 싶은 날에는 더비 슈즈를 신어 보세요. 밑단이 앞코에 걸려 한 번 접히면 다리가 길어 보여요.",
+          ),
+          image(
+            tall("story-derby"),
+            "와이드 데님 밑단이 검은 더비 슈즈 앞코에 걸려 한 번 접힌 모습",
           ),
           products("", "wide-denim", "retro-sneakers", "derby-shoes"),
         ],
@@ -277,7 +281,7 @@ export function sampleContent(now = Date.now()): SampleContent {
         slug: "keep-your-knit",
         title: "니트가 늘어나지 않게 두는 법",
         summary: "옷걸이 대신 접어서, 빨래는 눕혀서.",
-        image: tall("cable-knit-detail"),
+        image: tall("story-knit"),
         status: "published",
         publishedAt: day(-27),
         body: [
